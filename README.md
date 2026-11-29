@@ -1,138 +1,94 @@
 # Amartya & Devopriya · Bou-bhaat Reception — wedding microsite
 
-A royal Bengali e-invitation made with plain HTML, CSS and JavaScript. Guests open it straight from a WhatsApp link on Android or iPhone, with no app to install. It is bilingual (English / বাংলা) and everything runs inside the three files.
+Live at **https://devopriyaamartya-code.github.io/Amartya-Weds-Devopriya/**
+
+A royal Bengali e-invitation in plain HTML, CSS and JavaScript. Guests open it straight from WhatsApp on Android or iPhone. It is bilingual (English / বাংলা).
 
 ---
 
-## 1. Folder structure
+## 1. Folder structure (everything sits side by side, no sub-folders)
 
 ```
-amartya-devopriya-reception/
-├── index.html        ← page structure, English text, SEO + WhatsApp preview tags
-├── style.css         ← royal maroon & gold design, animations, mobile layout
-├── script.js         ← illustrations, Bengali text, countdown, RSVP, gallery, music…
-├── og-image.jpg      ← preview picture WhatsApp shows when you share the link
-├── README.md         ← this guide
-└── assets/           ← OPTIONAL, only if you add your own photos / music later
-    ├── images/
-    │   ├── groom.jpg
-    │   ├── bride.jpg
-    │   └── gallery-1.jpg … gallery-8.jpg
-    └── music/
-        └── rabindrasangeet-esraj.mp3
+Amartya-Weds-Devopriya/        ← your GitHub repository
+├── index.html                 ← page structure & English text
+├── style.css                  ← design & animations
+├── script.js                  ← illustrations, Bengali text, all interactions
+├── og-image.jpg               ← WhatsApp preview picture
+├── README.md                  ← this guide
+│
+├── groom.jpg                  ← OPTIONAL: groom portrait
+├── bride.jpg                  ← OPTIONAL: bride portrait
+├── photo1.jpg … photoN.jpg    ← OPTIONAL: couple photos for the gallery
+└── music.mp3                  ← OPTIONAL: your own song
 ```
 
-## 2. Assets required
+The site **detects the optional files automatically**, so you don't need to edit any code. Until a file is uploaded, the gold illustration or the built-in instrumental is used instead.
 
-**None beyond the files above.** The site works as delivered:
+## 2. Interactive moments for guests
 
-| Item | Status |
+| Where | What the guest does |
 |---|---|
-| Illustrations (palace, portraits, shankha, lotus, alpana, prodip, topor, mukut, prajapati, paan) | Drawn in code (SVG) inside `script.js` |
-| Icons | Inline SVG set at the top of `index.html` — no icon library |
-| Music | Built-in instrumental (Raga Bhupali, esraj-style with tanpura drone) generated in the browser |
-| Fonts | Loaded from Google Fonts automatically |
-| Map | Google Maps embed — no API key needed |
-| Share preview | `og-image.jpg` (1200 × 630) |
+| Landing screen | **Pulls the gold tassel down** (or taps it). A temple bell rings, the palace doors swing open and confetti falls |
+| Home | **Taps a shankha** to blow it, with petals bursting out |
+| Invitation | **Breaks the wax seal** (A & D). The gate-fold cover opens to reveal the card |
+| Couple | **Taps for Shubhodrishti**. The betel leaves part to reveal the bride |
+| Families | **Lights a diya** in memory of Late Soumen Roy. It stays lit on that phone |
+| Gallery | **Swipes** through photos; full-screen view |
 
-## 3. Images (optional)
+Every moment also works with a simple tap, or with the keyboard on a computer.
 
-You chose illustrated gold portraits, so no photos are needed. To swap in real photos later:
+## 3. Your photos
 
-| Image | Size | Format | Where to set it |
+| File name | What it is | Best shape | Size |
 |---|---|---|---|
-| Groom portrait | 800 × 1040 px (portrait, 10:13) | JPG/WebP, under 250 KB | `CONFIG.photos.groom` in `script.js` |
-| Bride portrait | 800 × 1040 px | JPG/WebP, under 250 KB | `CONFIG.photos.bride` |
-| Gallery photos (up to 8) | 1200 px on the long side | JPG/WebP, under 300 KB each | add `src: 'assets/images/gallery-1.jpg'` to an item in `CONFIG.gallery` |
+| `groom.jpg` | Groom portrait | Portrait (vertical), face in the upper half | about 1000 px tall, under 400 KB |
+| `bride.jpg` | Bride portrait | Portrait (vertical), face in the upper half | about 1000 px tall, under 400 KB |
+| `photo1.jpg`, `photo2.jpg` … | Gallery photos, in display order | Any; vertical photos look best | 1200–1600 px, under 400 KB each |
 
+Rules:
+* Number the gallery photos **without gaps**: photo1, photo2, photo3 … The gallery stops at the first missing number. Up to 30 photos are supported.
+* `.jpg`, `.jpeg`, `.png` and `.webp` all work. **iPhone HEIC photos do not display on Android**, so convert them to JPG first.
+* Names are case-sensitive on GitHub: use `photo1.jpg`, not `Photo1.jpg`.
+* When photos are found, the gallery heading changes from "A Bengali Wedding, in Gold" to **"Our Moments" / "আমাদের মুহূর্ত"** and shows only your photos.
+
+**Optional captions:** in `script.js`, find `captions: {}` and fill it in like this:
 ```js
-photos: { groom: 'assets/images/groom.jpg', bride: 'assets/images/bride.jpg' },
+captions: {
+  1: { en: 'Where it began', bn: 'যেখানে শুরু' },
+  4: { en: 'The proposal', bn: 'মনের কথা' }
+}
 ```
 
-Compress photos with squoosh.app before uploading, so the site stays fast on mobile data.
+## 4. Your music
 
-## 4. Music
+* Upload your song as **`music.mp3`** (or `music.m4a`). It loops automatically.
+* Ideal file: 2–5 minutes, under 5 MB (128 kbps MP3), so it starts quickly on mobile data.
+* The music player shows "Our chosen song". To show the song's name instead, change `title:` under `music:` in `script.js`.
+* If no music file is found, the built-in Raga Bhupali instrumental plays.
 
-Out of the box the site plays an **original raga-style instrumental composed live in the browser** (esraj-like melody over a tanpura drone). It needs no audio file and has no copyright issues.
+## 5. Fonts and icons
 
-To use a real Rabindra Sangeet instrumental instead (for example an esraj or sitar recording of “Amaro Porano Jaha Chay”):
+* Fonts (loaded automatically from Google Fonts): **Cinzel**, **Cormorant Garamond**, **Pinyon Script**, **Galada**, **Tiro Bangla**.
+* Icons: a built-in SVG set at the top of `index.html`, so no icon library is needed.
 
-1. Use a recording you have the rights to: one you commissioned from a musician, recorded yourselves, or licensed. Tagore’s melodies are in the public domain, but **commercial recordings of them are not**.
-2. Export it as MP3, 128 kbps, ideally 2–4 minutes and 2–4 MB, so it loops smoothly.
-3. Save it as `assets/music/rabindrasangeet-esraj.mp3`.
-4. In `script.js` set:
-   ```js
-   music: { src: 'assets/music/rabindrasangeet-esraj.mp3', title: { en: 'Amaro Porano Jaha Chay · esraj', bn: 'আমারো পরাণো যাহা চায় · এসরাজ' }, volume: 0.7 },
-   ```
+## 6. Editing text later
 
-Music starts when the guest taps **Open Invitation** (phones block sound before a tap). It pauses automatically when they switch apps.
+* English wording: `index.html`.
+* Bengali wording: the `BN` list near the top of `script.js` (keys match `data-i18n="…"` in `index.html`).
+* Dates, map, WhatsApp number: the `CONFIG` block at the top of `script.js`.
 
-## 5. Fonts
+## 7. Updating the GitHub Pages site
 
-Loaded automatically from Google Fonts:
+1. Open the repository on github.com and click **Add file → Upload files**.
+2. Drag in (or choose) the files. Files with the same name replace the old ones.
+3. Click **Commit changes**.
+4. Wait 1–2 minutes, then reload the site. If you still see the old version, add `?v=2` to the end of the address to skip the browser's cache.
 
-| Font | Used for |
-|---|---|
-| **Cinzel** | Royal capitals, labels, buttons |
-| **Cormorant Garamond** | English body text |
-| **Pinyon Script** | Names in English |
-| **Galada** | Bengali headings and names |
-| **Tiro Bangla** | Bengali body text |
+## 8. Other hosting (optional)
 
-## 6. Icons
+* **Netlify:** app.netlify.com → Add new site → Deploy manually → drag the folder.
+* **Vercel:** vercel.com → Add New → Project → import the GitHub repo → Framework preset **Other** → Deploy.
 
-All icons are an inline SVG sprite at the top of `index.html` (`<symbol id="i-…">`). They cover calendar, map pin, directions, phone, chat, music, gallery controls and navigation.
+## 9. WhatsApp preview
 
-## 7. Editing details later
-
-* **Event facts, WhatsApp number, map, photos, music, gallery** → the `CONFIG` block at the top of `script.js`.
-* **English wording** → directly in `index.html`.
-* **Bengali wording** → the `BN` dictionary in `script.js`. Each key matches a `data-i18n="…"` in `index.html`.
-* **Calendar end time** is set to 11:00 PM (`CONFIG.event.end`). It is used only by calendar invites and the countdown.
-
----
-
-## 8. Deploy on GitHub Pages (free)
-
-1. Sign in at **github.com** and click **New repository**. Name it, for example, `amartya-devopriya`, and set it to **Public**.
-2. Click **uploading an existing file** (or **Add file → Upload files**), drag in `index.html`, `style.css`, `script.js`, `og-image.jpg` (and `assets/` if used), then **Commit changes**.
-3. Go to **Settings → Pages**. Under **Build and deployment**, set Source to **Deploy from a branch**, then Branch to **main** and **/ (root)**, then click **Save**.
-4. After 1–2 minutes your site is live at `https://<your-username>.github.io/amartya-devopriya/`.
-
-## 9. Deploy on Netlify (free, easiest)
-
-1. Sign in (free) at **app.netlify.com** and choose **Add new site → Deploy manually**, or open **app.netlify.com/drop**.
-2. Drag the whole project folder (or the zip) onto the page.
-3. The site goes live instantly at a random address. Under **Site configuration → Change site name**, rename it, e.g. `amartya-weds-devopriya`, which gives `https://amartya-weds-devopriya.netlify.app`.
-4. To update the site later, open **Deploys** and drag the folder in again.
-
-## 10. Deploy on Vercel (free)
-
-**Option A: from GitHub.** Push the files to a GitHub repo as in section 8. Then go to **vercel.com → Add New → Project**, import the repo, set Framework Preset to **Other**, and leave the build command empty. Click **Deploy**.
-
-**Option B: from your computer.**
-```bash
-npm i -g vercel
-cd amartya-devopriya-reception
-vercel          # answer the prompts; framework: Other
-vercel --prod   # publish the production URL
-```
-
----
-
-## 11. After deploying: make the WhatsApp preview perfect
-
-1. In `index.html`, change the two preview-image lines to your full site address:
-   ```html
-   <meta property="og:image" content="https://amartya-weds-devopriya.netlify.app/og-image.jpg">
-   <meta name="twitter:image" content="https://amartya-weds-devopriya.netlify.app/og-image.jpg">
-   ```
-   WhatsApp only shows the picture when the address is complete. Re-upload after editing.
-2. Send the link to yourself on WhatsApp to check the card. WhatsApp caches previews, so if you changed something, add `?v=2` to the end of the link.
-3. Guests tap the link and it opens inside WhatsApp’s own browser on Android and iPhone. No app or download is needed.
-
-## 12. How RSVPs and wishes reach you
-
-* **RSVP form**: it checks the guest's answers, then opens WhatsApp with a neatly formatted message addressed to **+91 94323 00411**. The guest just taps *Send*.
-* **Guest book**: the wish appears on the guest’s screen (saved on their phone) and opens WhatsApp with the wish ready to send to the same number.
-* Nothing is stored on a server, so there is no backend to maintain.
+The preview tags already point to `https://devopriyaamartya-code.github.io/Amartya-Weds-Devopriya/og-image.jpg`. If you move the site to another address, update the `og:url`, `og:image`, `og:image:secure_url` and `twitter:image` lines in `index.html`.

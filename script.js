@@ -27,17 +27,29 @@
       link: 'https://maps.app.goo.gl/BNbXX3WYZTtDLT5C8',
       query: 'Pathuriaghata Rajbari, 47 Pathuriaghata Street, Pathuriaghata, Kolkata 700006'
     },
-    // Add real photos later, e.g. groom: 'assets/images/groom.jpg'
-    photos: { groom: '', bride: '' },
-    // Leave src empty to use the built-in raga instrumental generated in the browser,
-    // or point it at your own licensed recording, e.g. 'assets/music/esraj-rabindrasangeet.mp3'
+    // Couple portraits: upload groom.jpg and bride.jpg next to index.html.
+    // .jpg, .jpeg, .png and .webp are all detected. Until a photo exists, the gold illustration is shown.
+    photos: { groom: 'groom', bride: 'bride' },
+    // Music: upload your song as music.mp3 (or music.m4a) next to index.html.
+    // If no file is found, a built-in raga instrumental plays instead.
     music: {
-      src: '',
-      title: { en: 'Raga Bhupali · esraj-style instrumental', bn: 'রাগ ভূপালি · এসরাজ-ধাঁচের যন্ত্রসংগীত' },
+      files: ['music.mp3', 'music.m4a', 'music.MP3'],
+      title: { en: 'Our chosen song', bn: 'আমাদের পছন্দের গান' },          // shown when your file plays
+      builtInTitle: { en: 'Raga Bhupali · esraj-style instrumental', bn: 'রাগ ভূপালি · এসরাজ-ধাঁচের যন্ত্রসংগীত' },
       volume: 0.7
     },
-    // Gallery: each frame shows an illustration; add `src: 'assets/images/photo-1.jpg'` to show a photo instead
-    gallery: [
+    gallery: {
+      // Couple photos: upload photo1.jpg, photo2.jpg, photo3.jpg … (numbered without gaps).
+      // When at least one is found, the gallery becomes "Our Moments" and shows only your photos.
+      photos: {
+        prefix: 'photo',
+        max: 30,
+        // Optional captions, by photo number. Leave empty for no caption.
+        // Example:  3: { en: 'Our first trip to Darjeeling', bn: 'আমাদের প্রথম দার্জিলিং ভ্রমণ' },
+        captions: {}
+      },
+      // Illustrations shown until your photos are uploaded
+      illustrations: [
       { art: 'palace', layout: 'wide', title: { en: 'The Rajbari', bn: 'রাজবাড়ি' }, text: { en: 'Pathuriaghata Rajbari — where we celebrate', bn: 'পাথুরিয়াঘাটা রাজবাড়ি — উৎসবের ঠিকানা' } },
       { art: 'shankha', title: { en: 'Shankha', bn: 'শঙ্খ' }, text: { en: 'The conch that heralds every auspicious beginning', bn: 'প্রতিটি শুভ সূচনার শঙ্খধ্বনি' } },
       { art: 'lotus', layout: 'tall', title: { en: 'Padma', bn: 'পদ্ম' }, text: { en: 'Purity, grace and new beginnings', bn: 'শুদ্ধতা, সৌন্দর্য ও নতুন শুরু' } },
@@ -46,7 +58,8 @@
       { art: 'butterfly', title: { en: 'Prajapati', bn: 'প্রজাপতি' }, text: { en: 'Symbol of Prajapati, lord of marriage', bn: 'বিবাহের দেবতা প্রজাপতির প্রতীক' } },
       { art: 'toporMukut', layout: 'wide', title: { en: 'Topor & Mukut', bn: 'টোপর ও মুকুট' }, text: { en: 'The groom’s topor and the bride’s crown', bn: 'বরের টোপর, কনের মুকুট' } },
       { art: 'paan', title: { en: 'Shubhodrishti', bn: 'শুভদৃষ্টি' }, text: { en: 'Betel leaves lowered for the first auspicious glance', bn: 'পানপাতা সরিয়ে প্রথম শুভদৃষ্টি' } }
-    ]
+      ]
+    }
   };
 
   /* ---------- 2. Translations ----------
@@ -59,13 +72,28 @@
     'amp': 'ও',
     'name.bride': 'দেবপ্রিয়া',
     'intro.date': 'রবিবার · ৩১ জানুয়ারি ২০২৭',
-    'intro.open': 'আমন্ত্রণপত্র খুলুন',
-    'intro.hint': 'খুলতে স্পর্শ করুন · সুরসহ উপভোগ করুন',
+    'intro.hint': 'অথবা শুধু স্পর্শ করুন · সুরসহ উপভোগ করুন',
+    'intro.pull': 'খুলতে দড়িটি নিচে টানুন',
+    'intro.pullAria': 'আমন্ত্রণপত্র খুলতে দড়িটি টানুন',
+    'hero.shankhaAria': 'শাঁখ বাজান',
+    'hero.shankhaHint': 'শাঁখ বাজিয়ে আশীর্বাদ জানান',
+    'env.to': 'আপনার ও আপনার পরিবারের জন্য আমন্ত্রণ',
+    'env.sealAria': 'সিলমোহর ভেঙে আমন্ত্রণপত্র খুলুন',
+    'env.hint': 'সিলমোহরে চাপ দিয়ে খুলুন',
+    'env.from': 'ভালোবাসায়, লাহিড়ী পরিবার',
+    'veil.aria': 'শুভদৃষ্টির জন্য পানপাতা সরান',
+    'veil.hint': 'শুভদৃষ্টির জন্য স্পর্শ করুন',
+    'veil.note': 'শুভদৃষ্টি — প্রথম শুভ দৃষ্টিবিনিময়',
+    'diya.aria': 'তাঁর স্মরণে প্রদীপ জ্বালান',
+    'diya.hint': 'তাঁর স্মরণে প্রদীপটি জ্বালাতে স্পর্শ করুন',
+    'diya.lit': 'তাঁর স্মৃতিতে প্রদীপ জ্বলছে',
+    'gallery.titlePhotos': 'আমাদের মুহূর্ত',
+    'gallery.subPhotos': 'পুরো পর্দায় দেখতে যে-কোনো ছবিতে চাপুন',
     'topbar.tag': '৩১ · ০১ · ২০২৭',
     'hero.kicker': 'শুভ বৌভাত',
     'hero.date': '৩১ · ০১ · ২০২৭',
     'hero.venue': 'পাথুরিয়াঘাটা রাজবাড়ি · কলকাতা',
-    'hero.scroll': 'নিচে দেখুন',
+    'hero.scroll': 'শুরু করতে নিচে দেখুন',
     'inv.title': 'সানন্দ আমন্ত্রণ',
     'inv.mantra': '“তোমার এই হৃদয় আমার হোক, আমার এই হৃদয় তোমার হোক।” — বিবাহের মন্ত্র',
     'inv.hosts': 'শ্রী অশোক কুমার লাহিড়ী ও শ্রীমতী কেয়া লাহিড়ী',
@@ -153,7 +181,6 @@
     'rsvp.namePh': 'পুরো নাম',
     'rsvp.phone': 'ফোন নম্বর',
     'rsvp.phonePh': '১০ সংখ্যার মোবাইল নম্বর',
-    'rsvp.email': 'ইমেল (ঐচ্ছিক)',
     'rsvp.attend': 'আপনি কি আসছেন?',
     'rsvp.yes': 'অবশ্যই আসছি',
     'rsvp.no': 'আসতে পারছি না',
@@ -213,12 +240,17 @@
     'lb.next': 'পরের ছবি'
   };
 
+  // English text for content that only appears after photos are found
+  const EN_EXTRA = {
+    'gallery.titlePhotos': 'Our Moments',
+    'gallery.subPhotos': 'Tap any photo to view it full screen'
+  };
+
   // Strings used only by the script, in both languages
   const MSG = {
     en: {
       errName: 'Please enter your name.',
       errPhone: 'Please enter a valid phone number.',
-      errEmail: 'Please enter a valid email address.',
       errAttend: 'Please let us know if you can attend.',
       errGuests: 'Guests must be between 1 and 10.',
       errWish: 'Please write your name and a wish.',
@@ -234,7 +266,7 @@
       galleryOpen: 'Open',
       rsvpHead: '*RSVP — Bou-bhaat Reception of Amartya & Devopriya*',
       rsvpWhen: 'Sunday, 31 January 2027 · Pathuriaghata Rajbari',
-      rsvpName: 'Name', rsvpPhone: 'Phone', rsvpEmail: 'Email',
+      rsvpName: 'Name', rsvpPhone: 'Phone', couple: 'Amartya & Devopriya', photoWord: 'Photo',
       rsvpAttend: 'Attending', rsvpYes: 'Yes, joyfully', rsvpNo: 'Regretfully, no',
       rsvpGuests: 'Guests', rsvpMsg: 'Message',
       wishHead: '*A wish for Amartya & Devopriya*',
@@ -244,7 +276,6 @@
     bn: {
       errName: 'অনুগ্রহ করে আপনার নাম লিখুন।',
       errPhone: 'সঠিক ফোন নম্বর লিখুন।',
-      errEmail: 'সঠিক ইমেল ঠিকানা লিখুন।',
       errAttend: 'আপনি আসছেন কি না জানান।',
       errGuests: 'অতিথির সংখ্যা ১ থেকে ১০-এর মধ্যে হতে হবে।',
       errWish: 'নাম ও শুভেচ্ছা দুটোই লিখুন।',
@@ -260,7 +291,7 @@
       galleryOpen: 'খুলুন',
       rsvpHead: '*উপস্থিতি — অমর্ত্য ও দেবপ্রিয়ার বৌভাত*',
       rsvpWhen: 'রবিবার, ৩১ জানুয়ারি ২০২৭ · পাথুরিয়াঘাটা রাজবাড়ি',
-      rsvpName: 'নাম', rsvpPhone: 'ফোন', rsvpEmail: 'ইমেল',
+      rsvpName: 'নাম', rsvpPhone: 'ফোন', couple: 'অমর্ত্য ও দেবপ্রিয়া', photoWord: 'ছবি',
       rsvpAttend: 'আসছেন', rsvpYes: 'হ্যাঁ, অবশ্যই', rsvpNo: 'দুঃখিত, আসতে পারছি না',
       rsvpGuests: 'অতিথি', rsvpMsg: 'বার্তা',
       wishHead: '*অমর্ত্য ও দেবপ্রিয়ার জন্য শুভেচ্ছা*',
@@ -380,7 +411,25 @@
     C(26, 30, 7.5) + C(26, 30, 3.6, 'a-dot') + C(42, 40, 2, 'a-dot') + C(38, 76, 3, 'a-dot') +
     P('M52 50C42 38 30 32 18 30M55 58C47 66 39 72 33 80', 'a-gold', 'stroke-opacity=".6"');
 
+  const betelLeaf = (stroke = 1.6) =>
+    `<path d="M100 170C92 178 58 166 42 132C28 100 44 62 100 14C156 62 172 100 158 132C142 166 108 178 100 170Z" fill="url(#gLeaf)" stroke="url(#gGold)" stroke-width="${stroke}"/>` +
+    P('M100 170V26M100 142C80 130 64 114 56 94M100 142C120 130 136 114 144 94M100 104C86 94 76 82 72 66M100 104C114 94 124 82 128 66', 'a-gold', 'stroke-opacity=".7"');
+
   const ART = {
+    tassel: () => {
+      let fringe = '';
+      for (let i = -9; i <= 9; i++) {
+        fringe += `<path d="M${f1(28 + i * .7)} 30Q${f1(28 + i * 1.1)} 58 ${f1(28 + i * 1.45)} 88" fill="none" stroke="${i % 2 ? '#8b1a2b' : 'url(#gGold)'}" stroke-width="1.7" stroke-linecap="round"/>`;
+      }
+      return svgWrap('0 0 56 96',
+        `<circle cx="28" cy="6" r="5.5" fill="url(#gGold)"/>` +
+        `<path d="M19 12h18l-3 11H22z" fill="url(#gGoldV)"/>` +
+        `<g class="tassel__fringe">${fringe}<path d="M16 44Q28 49 40 44" fill="none" stroke="url(#gGold)" stroke-width="3.2" stroke-linecap="round"/></g>` +
+        `<ellipse cx="28" cy="27" rx="10" ry="4.5" fill="#8b1a2b" stroke="url(#gGold)" stroke-width="1.3"/>`, 'tassel');
+    },
+
+    leaf: () => svgWrap('0 0 200 190', betelLeaf(2), 'leaf'),
+
     divider: () => svgWrap('0 0 240 26',
       P('M4 13H90M150 13H236') + P('M90 13l5-4 5 4-5 4zM140 13l5-4 5 4-5 4z') +
       P('M120 2c5 5 5 12 0 20c-5-8-5-15 0-20z') +
@@ -492,8 +541,8 @@
       P('M59 36C56 26 50 20 44 18M61 36C64 26 70 20 76 18') + C(44, 18, 1.8, 'a-dot') + C(76, 18, 1.8, 'a-dot'), 'butterfly'),
 
     diya: () => svgWrap('0 0 100 110',
-      `<circle class="flame-glow" cx="56" cy="38" r="32" fill="url(#gGlow)"/>` +
-      `<g class="flame"><path d="M56 54C47 46 48 32 56 12C64 32 65 46 56 54Z" fill="url(#gFlame)"/><path d="M56 51c-3-4-3-10 0-16c3 6 3 12 0 16z" fill="#fffbe6"/></g>` +
+      `<g class="flame-wrap"><circle class="flame-glow" cx="56" cy="38" r="32" fill="url(#gGlow)"/>` +
+      `<g class="flame"><path d="M56 54C47 46 48 32 56 12C64 32 65 46 56 54Z" fill="url(#gFlame)"/><path d="M56 51c-3-4-3-10 0-16c3 6 3 12 0 16z" fill="#fffbe6"/></g></g>` +
       `<path d="M10 60C16 80 36 89 56 89C76 89 92 79 96 62C82 57 70 56 54 56C38 56 24 57 10 60Z" fill="url(#gGold)"/>` +
       `<path d="M12 61C30 65 80 65 95 62" fill="none" stroke="#7a5418" stroke-width="1.2"/>` +
       `<ellipse cx="54" cy="59" rx="30" ry="2.6" fill="#6b2f08" opacity=".5"/>` +
@@ -509,8 +558,7 @@
       dotsQuad([16, 162], [130, 172], [244, 162], 15, 1.5, 'a-dot'), 'topor-mukut'),
 
     paan: () => {
-      const leafP = `<path d="M100 170C92 178 58 166 42 132C28 100 44 62 100 14C156 62 172 100 158 132C142 166 108 178 100 170Z" fill="url(#gLeaf)" stroke="url(#gGold)" stroke-width="1.6"/>` +
-        P('M100 170V26M100 142C80 130 64 114 56 94M100 142C120 130 136 114 144 94M100 104C86 94 76 82 72 66M100 104C114 94 124 82 128 66', 'a-gold', 'stroke-opacity=".7"');
+      const leafP = betelLeaf();
       return svgWrap('0 0 200 200',
         C(100, 30, 4.5, 'a-dot-red') + dotsQuad([78, 34], [100, 12], [122, 34], 9, 1.6, 'a-dot-ivory') +
         `<g transform="translate(-30 14) rotate(-18 100 170)">${leafP}</g>` +
@@ -575,16 +623,6 @@
       const light = !!el.closest('.section--light');
       el.innerHTML = ART[name]({ light });
     });
-    // Swap illustrated portraits for photos when provided
-    [['groom', '#groomPortrait', 'Amartya Lahiri'], ['bride', '#bridePortrait', 'Devopriya Roy']].forEach(([key, sel, alt]) => {
-      const src = CONFIG.photos[key];
-      if (src) {
-        const el = $(sel);
-        el.innerHTML = `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`;
-        el.removeAttribute('role');
-        el.removeAttribute('aria-label');
-      }
-    });
     // Mark drawable illustrations
     ['.intro__palace svg', '.venue__palace svg', '.details__alpana svg', '.portrait__art svg'].forEach(sel => {
       $$(sel).forEach(svg => prepDraw(svg));
@@ -614,11 +652,45 @@
     setTimeout(() => paths.forEach(el => { el.style.strokeDasharray = ''; el.style.strokeDashoffset = ''; }), reduceMotion ? 50 : 5200);
   }
 
+  /* ---------- 4b. Photos uploaded by the couple ----------
+     Tries name.jpg, name.jpeg, name.png … and resolves with the first that exists (or null). */
+  const EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG'];
+  function probe(base) {
+    return new Promise(resolve => {
+      let i = 0;
+      const next = () => {
+        if (i >= EXTS.length) { resolve(null); return; }
+        const url = base + '.' + EXTS[i++];
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = next;
+        img.src = url;
+      };
+      next();
+    });
+  }
+
+  function loadPortraits() {
+    [['groom', '#groomPortrait', 'Amartya Lahiri'], ['bride', '#bridePortrait', 'Devopriya Roy']].forEach(([key, sel, alt]) => {
+      const base = CONFIG.photos[key];
+      if (!base) return;
+      probe(base).then(url => {
+        if (!url) return;
+        const el = $(sel);
+        el.innerHTML = `<img src="${url}" alt="${alt}" decoding="async">`;
+        el.classList.add('has-photo');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      });
+    });
+  }
+
   /* ---------- 5. Language ---------- */
   function captureEnglish() {
     $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (EN[k] === undefined) EN[k] = el.innerHTML.trim(); });
     $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (EN[k] === undefined) EN[k] = el.getAttribute('placeholder'); });
     $$('[data-i18n-aria]').forEach(el => { const k = el.dataset.i18nAria; if (EN[k] === undefined) EN[k] = el.getAttribute('aria-label'); });
+    Object.keys(EN_EXTRA).forEach(k => { if (EN[k] === undefined) EN[k] = EN_EXTRA[k]; });
   }
 
   function applyLanguage() {
@@ -725,36 +797,76 @@
     wrap.appendChild(frag);
   }
 
-  function initIntro() {
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
     const intro = $('#intro');
-    const btn = $('#openInvite');
+    Music.start(); // must run inside the guest's gesture so phones allow sound
+    Music.sfx('bell');
+    intro.classList.add('is-opening');
+    body.classList.add('is-open');
+    setTimeout(() => FX.confetti(), reduceMotion ? 0 : 450);
+    setTimeout(() => { Reveal.start(); }, reduceMotion ? 0 : 900);
+    setTimeout(() => {
+      intro.hidden = true;
+      IntroParticles.stop();
+      body.classList.remove('is-locked');
+      Ambient.start();
+      Countdown.afterOpen();
+      const main = $('#main');
+      try { main.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      if (location.hash && location.hash.length > 1) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
+    }, reduceMotion ? 100 : 2000);
+  }
+
+  // The guest pulls the tassel down (or taps it) to open the palace doors
+  function initIntro() {
+    const pull = $('#pull');
+    const tassel = $('#openInvite');
+    const MAX = 120, THRESHOLD = 62;
+    let startY = null, amount = 0, dragged = false;
     IntroParticles.start();
     introFlowers();
-    const palace = $('.intro__palace svg');
-    setTimeout(() => playDraw(palace), 300);
-    try { btn.focus({ preventScroll: true }); } catch (e) { /* older browsers */ }
+    setTimeout(() => playDraw($('.intro__palace svg')), 300);
 
-    btn.addEventListener('click', () => {
+    const setPull = v => { amount = v; pull.style.setProperty('--pull', v.toFixed(1) + 'px'); };
+    const release = success => {
+      pull.classList.remove('is-dragging', 'is-ready');
+      if (success) {
+        pull.classList.add('is-pulled');
+        openInvitation();
+        setTimeout(() => setPull(0), 260); // spring back up as the doors swing open
+      } else setPull(0);
+    };
+
+    tassel.addEventListener('pointerdown', e => {
       if (opened) return;
-      opened = true;
-      Music.start(); // must run inside the tap so phones allow sound
-      intro.classList.add('is-opening');
-      body.classList.add('is-open');
-      setTimeout(() => FX.confetti(), reduceMotion ? 0 : 450);
-      setTimeout(() => { Reveal.start(); }, reduceMotion ? 0 : 900);
-      setTimeout(() => {
-        intro.hidden = true;
-        IntroParticles.stop();
-        body.classList.remove('is-locked');
-        Ambient.start();
-        Countdown.afterOpen();
-        const main = $('#main');
-        try { main.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
-        if (location.hash && location.hash.length > 1) {
-          const target = document.getElementById(location.hash.slice(1));
-          if (target) target.scrollIntoView();
-        }
-      }, reduceMotion ? 100 : 2000);
+      startY = e.clientY; dragged = false;
+      try { tassel.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      pull.classList.add('is-dragging');
+    });
+    tassel.addEventListener('pointermove', e => {
+      if (startY === null) return;
+      const dy = Math.max(0, e.clientY - startY);
+      if (dy > 6) dragged = true;
+      setPull(MAX * (1 - Math.exp(-dy / MAX))); // rubber-band feel
+      pull.classList.toggle('is-ready', amount >= THRESHOLD);
+    });
+    tassel.addEventListener('pointerup', () => {
+      if (startY === null) return;
+      startY = null;
+      release(dragged && amount >= THRESHOLD);
+    });
+    tassel.addEventListener('pointercancel', () => { startY = null; release(false); });
+    // A simple tap (or Enter / Space on a keyboard) also opens it
+    tassel.addEventListener('click', () => {
+      if (opened || dragged) { dragged = false; return; }
+      setPull(80);
+      pull.classList.add('is-dragging');
+      requestAnimationFrame(() => release(true));
     });
   }
 
@@ -920,6 +1032,23 @@
       }
     }
     return {
+      burst(x, y, count = 40) {
+        if (reduceMotion) return;
+        ensure();
+        for (let i = 0; i < count; i++) {
+          const a = -Math.PI / 2 + rand(-1.4, 1.4);
+          const sp = rand(3, 8.5);
+          parts.push({
+            type: pick(['petal', 'petal', 'circle', 'rect']), x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            g: .16, drag: .975, c: pick(COLORS), s: rand(5, 10), life: 0, max: rand(90, 150), rot: Math.random() * 6, vr: rand(-.2, .2), spin: rand(.05, .2)
+          });
+        }
+        run();
+      },
+      burstAt(el, count) {
+        const r = el.getBoundingClientRect();
+        this.burst(r.left + r.width / 2, r.top + r.height / 2, count);
+      },
       confetti(count = 170) {
         if (reduceMotion) return;
         ensure();
@@ -975,6 +1104,10 @@
           entries.forEach(en => { if (en.isIntersecting) { onVisible(en.target); io.unobserve(en.target); } });
         }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
         targets.forEach(el => io.observe(el));
+      },
+      observe(els) {
+        if (!io) return; // not started yet: start() will pick these up
+        els.forEach(el => io.observe(el));
       }
     };
   })();
@@ -1162,13 +1295,11 @@
       const name = $('#rName').value.trim();
       const phone = $('#rPhone').value.trim();
       const digits = phone.replace(/\D/g, '');
-      const email = $('#rEmail').value.trim();
       const attend = attendValue();
       const guests = parseInt($('#rGuests').value, 10);
       const fail = (id, errId, key) => { setError(id, errId, m(key)); ok = false; if (!first) first = $('#' + id); };
       if (name.length < 2) fail('rName', 'rNameErr', 'errName'); else setError('rName', 'rNameErr', '');
       if (digits.length < 10 || digits.length > 13) fail('rPhone', 'rPhoneErr', 'errPhone'); else setError('rPhone', 'rPhoneErr', '');
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail('rEmail', 'rEmailErr', 'errEmail'); else setError('rEmail', 'rEmailErr', '');
       const attendErr = $('#rAttendErr');
       if (!attend) { attendErr.textContent = m('errAttend'); ok = false; if (!first) first = $('input[name="attend"]', form); } else attendErr.textContent = '';
       if (attend === 'yes' && (!(guests >= 1) || guests > 10)) fail('rGuests', 'rGuestsErr', 'errGuests'); else setError('rGuests', 'rGuestsErr', '');
@@ -1180,8 +1311,6 @@
       const lines = [m('rsvpHead'), m('rsvpWhen'), '',
         `*${m('rsvpName')}:* ${$('#rName').value.trim()}`,
         `*${m('rsvpPhone')}:* ${$('#rPhone').value.trim()}`];
-      const email = $('#rEmail').value.trim();
-      if (email) lines.push(`*${m('rsvpEmail')}:* ${email}`);
       lines.push(`*${m('rsvpAttend')}:* ${attend === 'yes' ? '✅ ' + m('rsvpYes') : '🙏 ' + m('rsvpNo')}`);
       if (attend === 'yes') lines.push(`*${m('rsvpGuests')}:* ${$('#rGuests').value}`);
       const msg = $('#rMsg').value.trim();
@@ -1202,7 +1331,7 @@
           inp.value = clamp((parseInt(inp.value, 10) || 1) + Number(b.dataset.step), 1, 10);
         }));
         $('#rGuests').addEventListener('change', e => { e.target.value = clamp(parseInt(e.target.value, 10) || 1, 1, 10); });
-        ['rName', 'rPhone', 'rEmail'].forEach(id => $('#' + id).addEventListener('input', () => {
+        ['rName', 'rPhone'].forEach(id => $('#' + id).addEventListener('input', () => {
           if (field(id).classList.contains('is-invalid')) setError(id, id + 'Err', '');
         }));
         form.addEventListener('submit', e => {
@@ -1242,16 +1371,27 @@
     };
   })();
 
-  /* ---------- 13. Gallery & lightbox ---------- */
+  /* ---------- 13. Gallery & lightbox ----------
+     Shows the illustrations until the couple's photos (photo1.jpg, photo2.jpg …) are found. */
   const Gallery = (() => {
-    let index = 0, lastFocus = null, startX = 0, startY = 0, dx = 0, dragging = false;
-    const items = CONFIG.gallery;
+    let index = 0, lastFocus = null, startX = 0, startY = 0, dx = 0, dragging = false, photoMode = false;
+    let items = CONFIG.gallery.illustrations;
+    const PHOTO_LAYOUT = ['tall', '', '', '', 'tall', ''];
     const lb = $('#lightbox');
     const media = $('#lbMedia');
     const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
 
-    function mediaHTML(item, large) {
-      if (item.src) return `<img src="${item.src}" alt="${item.title[lang]}" ${large ? '' : 'loading="lazy"'} decoding="async">`;
+    // Caption helpers work for illustrations ({title, text}) and photos ({caption})
+    const capOf = it => {
+      if (!it.caption) return '';
+      return typeof it.caption === 'string' ? it.caption : (it.caption[lang] || it.caption.en || '');
+    };
+    const titleOf = it => (photoMode ? (capOf(it) || m('couple')) : it.title[lang]);
+    const textOf = it => (photoMode ? (capOf(it) ? m('couple') : '') : it.text[lang]);
+    const labelOf = (it, i) => (photoMode ? `${m('couple')} — ${m('photoWord')} ${num(i + 1, 1)}${capOf(it) ? ': ' + capOf(it) : ''}` : `${it.title[lang]}: ${it.text[lang]}`);
+
+    function mediaHTML(item, large, i) {
+      if (item.src) return `<img src="${item.src}" alt="${labelOf(item, i)}" ${large ? '' : 'loading="lazy"'} decoding="async">`;
       let html = ART[item.art]({});
       if (item.art === 'lotus') html = html.replace('class="art lotus"', 'class="art lotus is-bloomed"');
       return html;
@@ -1259,21 +1399,23 @@
     function build() {
       const grid = $('#galleryGrid');
       grid.innerHTML = items.map((it, i) => `
-        <li class="g-item ${it.layout ? 'g-item--' + it.layout : ''}" data-reveal="scale" style="--d:${(i % 4) * .08}s">
-          <button type="button" class="g-item__btn" data-index="${i}" aria-label="${it.title[lang]}: ${it.text[lang]}">
-            ${it.src ? mediaHTML(it) : `<span class="g-item__art">${mediaHTML(it)}</span>`}
-            <span class="g-item__cap">${it.title[lang]}</span>
+        <li class="g-item ${it.layout ? 'g-item--' + it.layout : ''} ${it.src ? 'g-item--photo' : ''}" data-reveal="scale" style="--d:${(i % 4) * .08}s">
+          <button type="button" class="g-item__btn" data-index="${i}" aria-label="${labelOf(it, i)}">
+            ${it.src ? mediaHTML(it, false, i) : `<span class="g-item__art">${mediaHTML(it, false, i)}</span>`}
+            <span class="g-item__cap">${photoMode ? capOf(it) : it.title[lang]}</span>
           </button>
         </li>`).join('');
       $$('.g-item__btn', grid).forEach(b => b.addEventListener('click', () => open(Number(b.dataset.index))));
+      return $$('.g-item', grid);
     }
     function show(dir) {
       const it = items[index];
-      media.innerHTML = mediaHTML(it, true);
+      media.innerHTML = mediaHTML(it, true, index);
+      media.classList.toggle('is-photo', !!it.src);
       media.classList.remove('slide-in-left', 'slide-in-right');
       if (dir) { void media.offsetWidth; media.classList.add(dir > 0 ? 'slide-in-right' : 'slide-in-left'); }
-      $('#lbTitle').textContent = it.title[lang];
-      $('#lbText').textContent = it.text[lang];
+      $('#lbTitle').textContent = titleOf(it);
+      $('#lbText').textContent = textOf(it);
       $('#lbCount').textContent = num(index + 1, 1) + ' / ' + num(items.length, 1);
     }
     function open(i) {
@@ -1296,9 +1438,43 @@
     function enterFs() { (lb.requestFullscreen || lb.webkitRequestFullscreen).call(lb); }
     function exitFs() { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
 
+    // Look for photo1 first; if it exists, look for the rest four at a time, stopping at the first missing number
+    async function findPhotos() {
+      const cfg = CONFIG.gallery.photos;
+      const first = await probe(cfg.prefix + 1);
+      if (!first) return [];
+      const found = [first];
+      for (let n = 2; n <= cfg.max; n += 4) {
+        const batch = [];
+        for (let k = n; k < n + 4 && k <= cfg.max; k++) batch.push(probe(cfg.prefix + k));
+        const urls = await Promise.all(batch);
+        for (const u of urls) { if (!u) return found; found.push(u); }
+      }
+      return found;
+    }
+    function usePhotos(urls) {
+      if (!urls.length) return;
+      photoMode = true;
+      items = urls.map((src, i) => ({ src, layout: PHOTO_LAYOUT[i % PHOTO_LAYOUT.length], caption: CONFIG.gallery.photos.captions[i + 1] || null }));
+      const title = $('#galleryTitle'), sub = $('#gallery .section-sub');
+      title.dataset.i18n = 'gallery.titlePhotos';
+      sub.dataset.i18n = 'gallery.subPhotos';
+      title.innerHTML = t('gallery.titlePhotos');
+      sub.innerHTML = t('gallery.subPhotos');
+      Reveal.observe(build());
+    }
+
     return {
       init() {
         build();
+        // Check for photos when the guest gets close to the gallery
+        const section = $('#gallery');
+        const check = () => findPhotos().then(usePhotos);
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { io.disconnect(); check(); } }, { rootMargin: '1600px 0px' });
+          io.observe(section);
+        } else check();
+
         $('#lbClose').addEventListener('click', close);
         $('#lbPrev').addEventListener('click', () => go(-1));
         $('#lbNext').addEventListener('click', () => go(1));
@@ -1319,7 +1495,7 @@
             else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
           }
         });
-        // Swipe
+        // Swipe left / right
         const stage = $('#lbStage');
         stage.addEventListener('touchstart', e => {
           if (e.touches.length !== 1) return;
@@ -1339,7 +1515,6 @@
           media.classList.remove('is-dragging');
           media.style.transform = '';
           if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-          else if (dx > -10 && dx < 10) { /* tap */ }
         });
         stage.addEventListener('click', e => { if (e.target === stage) close(); });
       },
@@ -1347,9 +1522,11 @@
         const grid = $('#galleryGrid');
         if (!grid || !grid.children.length) return;
         $$('.g-item__btn', grid).forEach(b => {
-          const it = items[Number(b.dataset.index)];
-          b.setAttribute('aria-label', `${it.title[lang]}: ${it.text[lang]}`);
-          $('.g-item__cap', b).textContent = it.title[lang];
+          const i = Number(b.dataset.index), it = items[i];
+          b.setAttribute('aria-label', labelOf(it, i));
+          $('.g-item__cap', b).textContent = photoMode ? capOf(it) : it.title[lang];
+          const img = $('img', b);
+          if (img) img.alt = labelOf(it, i);
         });
         if (!lb.hidden) show(0);
       }
@@ -1412,9 +1589,9 @@
     };
   })();
 
-  /* ---------- 15. Music: floating player + built-in raga instrumental ---------- */
+  /* ---------- 15. Music: floating player, your own song, built-in raga, sound effects ---------- */
   const Music = (() => {
-    let ctx, master, bus, audioEl = null, mode = 'synth';
+    let ctx, master, comp, bus, sfxBus, audioEl = null, mode = 'synth';
     let playing = false, started = false, muted = false, vol = CONFIG.music.volume, timer = null, resumeOnShow = false;
     let nextPluck = 0, pluckIdx = 0, nextNote = 0, phrase = [], idx = 2, lastF = 0;
     const SA = 138.59; // C#3 — drone tonic
@@ -1433,13 +1610,14 @@
       return buf;
     }
     function build() {
+      if (ctx) return true;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* not supported */ }
       ctx = new AC();
       master = ctx.createGain();
       master.gain.value = 0;
-      const comp = ctx.createDynamicsCompressor();
+      comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -16; comp.ratio.value = 3;
       master.connect(comp); comp.connect(ctx.destination);
       bus = ctx.createGain();
@@ -1448,8 +1626,19 @@
       const wet = ctx.createGain(); wet.gain.value = .5;
       bus.connect(dry); dry.connect(master);
       bus.connect(rev); rev.connect(wet); wet.connect(master);
+      sfxBus = ctx.createGain(); sfxBus.gain.value = .9;
+      sfxBus.connect(comp);
+      const sfxRev = ctx.createGain(); sfxRev.gain.value = .35;
+      sfxBus.connect(sfxRev); sfxRev.connect(rev);
       return true;
     }
+    function noiseBuffer(sec) {
+      const len = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    // --- Built-in raga instrumental ---
     function pluck(f, t) {
       const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
       o1.type = 'sawtooth'; o2.type = 'sawtooth';
@@ -1496,6 +1685,8 @@
     }
     function schedule() {
       const horizon = ctx.currentTime + 1.6;
+      if (nextPluck < ctx.currentTime) nextPluck = ctx.currentTime + .1;
+      if (nextNote < ctx.currentTime) nextNote = ctx.currentTime + .5;
       while (nextPluck < horizon) { pluck(DRONE[pluckIdx % 4], nextPluck); pluckIdx++; nextPluck += 1.25; }
       while (nextNote < horizon) {
         if (!phrase.length) { phrase = makePhrase(); nextNote += rand(1.6, 3.2); continue; }
@@ -1510,6 +1701,63 @@
     function stopTimer() { clearInterval(timer); timer = null; }
     function fadeTo(v, time = .4) { if (master) master.gain.setTargetAtTime(v, ctx.currentTime, time); }
 
+    // --- Sound effects for the interactive moments ---
+    const SFX = {
+      bell(t) { // temple bell when the tassel is pulled
+        [[1, .22, 3.2], [2.01, .1, 2.2], [2.76, .08, 1.6], [4.07, .05, 1.1], [5.4, .03, .8]].forEach(([r, a, d]) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = 659 * r;
+          g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(a, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+          o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + d + .05);
+        });
+      },
+      chime(t) { // soft chime for Shubhodrishti
+        [1046.5, 1318.5, 1568, 2093].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * .09;
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.08, s + .01); g.gain.exponentialRampToValueAtTime(.0001, s + 1.6);
+          o.connect(g); g.connect(sfxBus); o.start(s); o.stop(s + 1.7);
+        });
+      },
+      crack(t) { // wax seal breaking
+        const n = ctx.createBufferSource(); n.buffer = noiseBuffer(.25);
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .9;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+        n.connect(bp); bp.connect(g); g.connect(sfxBus); n.start(t); n.stop(t + .25);
+        this.chime(t + .15);
+      },
+      strike(t) { // a match lighting the diya
+        const n = ctx.createBufferSource(); n.buffer = noiseBuffer(.7);
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .7;
+        bp.frequency.setValueAtTime(3500, t); bp.frequency.exponentialRampToValueAtTime(600, t + .6);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.28, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + .65);
+        n.connect(bp); bp.connect(g); g.connect(sfxBus); n.start(t); n.stop(t + .7);
+      },
+      conch(t) { // shankha call
+        const dur = 2.2, f = 311;
+        const o = ctx.createOscillator(), o2 = ctx.createOscillator();
+        o.type = 'sawtooth'; o2.type = 'sawtooth';
+        o.frequency.setValueAtTime(f * .93, t); o.frequency.exponentialRampToValueAtTime(f, t + .35);
+        o2.frequency.setValueAtTime(f * .93 * 1.004, t); o2.frequency.exponentialRampToValueAtTime(f * 1.004, t + .35);
+        const lfo = ctx.createOscillator(), lg = ctx.createGain();
+        lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(3, t + .9);
+        lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 760; bp.Q.value = 1.1;
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .4);
+        g.gain.setValueAtTime(.32, t + dur - .5); g.gain.linearRampToValueAtTime(0, t + dur);
+        const breath = ctx.createBufferSource(); breath.buffer = noiseBuffer(dur);
+        const bbp = ctx.createBiquadFilter(); bbp.type = 'bandpass'; bbp.frequency.value = 1400; bbp.Q.value = .8;
+        const bg = ctx.createGain(); bg.gain.value = .035;
+        o.connect(bp); o2.connect(bp); bp.connect(lp); lp.connect(g); g.connect(sfxBus);
+        breath.connect(bbp); bbp.connect(bg); bg.connect(g);
+        [o, o2, lfo, breath].forEach(n => { n.start(t); n.stop(t + dur + .05); });
+      }
+    };
+
     function ui() {
       fab.classList.toggle('is-playing', playing);
       fab.setAttribute('aria-pressed', String(playing));
@@ -1519,12 +1767,10 @@
     }
     function play() {
       if (!ctx) return;
+      // Start the song first, while we are still inside the guest's tap (needed on iPhone)
+      if (mode === 'file' && audioEl) audioEl.play().catch(() => {});
       const resume = ctx.resume ? ctx.resume() : Promise.resolve();
-      Promise.resolve(resume).then(() => {
-        if (mode === 'file' && audioEl) audioEl.play().catch(() => {});
-        startTimer();
-        fadeTo(muted ? 0 : vol, .6);
-      });
+      Promise.resolve(resume).then(() => { startTimer(); fadeTo(muted ? 0 : vol, .6); });
       playing = true; ui();
     }
     function pause() {
@@ -1535,39 +1781,63 @@
         if (playing) return;
         if (audioEl) audioEl.pause();
         stopTimer();
-        if (ctx.suspend) ctx.suspend();
       }, 350);
     }
-    return {
+    function useBuiltIn() {
+      mode = 'synth';
+      if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); }
+      audioEl = null;
+      api.relabel();
+      if (playing) startTimer();
+    }
+    // Try music.mp3, then music.m4a … and fall back to the built-in raga if none exist
+    function loadOwnSong() {
+      const files = CONFIG.music.files || [];
+      if (!files.length) return;
+      let fi = 0;
+      audioEl = new Audio();
+      audioEl.loop = true;
+      audioEl.preload = 'auto';
+      audioEl.setAttribute('playsinline', '');
+      audioEl.addEventListener('error', () => {
+        fi++;
+        if (fi < files.length) { audioEl.src = files[fi]; if (playing) audioEl.play().catch(() => {}); }
+        else useBuiltIn();
+      });
+      try {
+        const src = ctx.createMediaElementSource(audioEl);
+        src.connect(master);
+        mode = 'file';
+        audioEl.src = files[0];
+      } catch (e) { useBuiltIn(); }
+    }
+
+    const api = {
       start() {
         if (started) return;
         started = true;
         if (!build()) return;
-        if (CONFIG.music.src) {
-          audioEl = new Audio(CONFIG.music.src);
-          audioEl.loop = true;
-          audioEl.preload = 'auto';
-          audioEl.setAttribute('playsinline', '');
-          try {
-            const src = ctx.createMediaElementSource(audioEl);
-            src.connect(master);
-            mode = 'file';
-            audioEl.addEventListener('error', () => { mode = 'synth'; audioEl = null; if (playing) startTimer(); }, { once: true });
-          } catch (e) { mode = 'synth'; audioEl = null; }
-        }
+        loadOwnSong();
         nextPluck = ctx.currentTime + .15;
         nextNote = ctx.currentTime + 3;
         play();
         master.gain.setValueAtTime(0, ctx.currentTime);
         master.gain.linearRampToValueAtTime(muted ? 0 : vol, ctx.currentTime + 3);
+        api.relabel();
+      },
+      sfx(kind) {
+        if (!build() || muted || !SFX[kind]) return;
+        if (ctx.state !== 'running' && ctx.resume) ctx.resume();
+        SFX[kind](ctx.currentTime + .03);
       },
       relabel() {
-        $('#musicTitle').textContent = CONFIG.music.title[lang];
+        const title = mode === 'file' ? CONFIG.music.title : CONFIG.music.builtInTitle;
+        $('#musicTitle').textContent = title[lang];
         ui();
       },
       init() {
         volIn.value = Math.round(vol * 100);
-        fab.addEventListener('click', () => { if (!started) this.start(); else if (playing) pause(); else play(); });
+        fab.addEventListener('click', () => { if (!started) api.start(); else if (playing) pause(); else play(); });
         more.addEventListener('click', () => {
           const show = panel.hidden;
           panel.hidden = !show;
@@ -1593,10 +1863,65 @@
           if (document.hidden && playing) { resumeOnShow = true; pause(); }
           else if (!document.hidden && resumeOnShow) { resumeOnShow = false; play(); }
         });
-        this.relabel();
+        api.relabel();
       }
     };
+    return api;
   })();
+
+  /* ---------- 15b. Interactive moments: seal, Shubhodrishti, diya, shankha ---------- */
+  function initMoments() {
+    // Break the wax seal to open the invitation card
+    const env = $('#envelope'), card = $('#invCard'), seal = $('#sealBtn');
+    seal.addEventListener('click', () => {
+      if (!env.classList.contains('is-sealed')) return;
+      Music.sfx('crack');
+      FX.burstAt(seal, 45);
+      seal.setAttribute('aria-expanded', 'true');
+      const full = card.scrollHeight;
+      card.style.maxHeight = card.offsetHeight + 'px';
+      env.classList.remove('is-sealed');
+      env.classList.add('is-open');
+      requestAnimationFrame(() => requestAnimationFrame(() => { card.style.maxHeight = full + 'px'; }));
+      setTimeout(() => {
+        card.style.maxHeight = 'none';
+        env.classList.add('is-done');
+      }, reduceMotion ? 50 : 1600);
+    });
+
+    // Shubhodrishti: lower the betel leaves to reveal the bride
+    const veil = $('#veilBtn');
+    veil.addEventListener('click', () => {
+      if (veil.classList.contains('is-open')) return;
+      veil.classList.add('is-open');
+      Music.sfx('chime');
+      FX.burstAt(veil, 50);
+      $('#veilNote').hidden = false;
+      setTimeout(() => veil.classList.add('is-done'), reduceMotion ? 50 : 1500);
+    });
+
+    // Light a diya in memory of Late Soumen Roy (remembered on this phone)
+    const diya = $('#diyaBtn');
+    const light = (withEffects) => {
+      diya.classList.add('is-lit');
+      diya.setAttribute('aria-pressed', 'true');
+      $('#diyaHint').hidden = true;
+      $('#diyaLit').hidden = false;
+      if (withEffects) { Music.sfx('strike'); store.set('ad-diya', true); }
+    };
+    if (store.get('ad-diya', false)) light(false);
+    diya.addEventListener('click', () => { if (!diya.classList.contains('is-lit')) light(true); });
+
+    // Blow the shankha
+    $$('.hero__shankha').forEach(btn => btn.addEventListener('click', () => {
+      Music.sfx('conch');
+      btn.classList.remove('is-blowing');
+      void btn.offsetWidth;
+      btn.classList.add('is-blowing');
+      FX.burstAt(btn, 36);
+      setTimeout(() => btn.classList.remove('is-blowing'), 1700);
+    }));
+  }
 
   /* ---------- 16. Start ---------- */
   function init() {
@@ -1609,6 +1934,8 @@
     RSVP.init();
     Wishes.init();
     Music.init();
+    initMoments();
+    loadPortraits();
     applyLanguage();
     initScrollEffects();
     initIntro();

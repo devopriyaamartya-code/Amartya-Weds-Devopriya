@@ -10,12 +10,16 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="author" content="The Lahiri Family">
 
-  <!-- Share card (WhatsApp, Facebook, Telegram, iMessage). After deploying, change og-image.jpg to the full URL, e.g. https://your-site.netlify.app/og-image.jpg -->
+  <link rel="canonical" href="https://devopriyaamartya-code.github.io/Amartya-Weds-Devopriya/">
+  <!-- Share card (WhatsApp, Facebook, Telegram, iMessage) -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devopriyaamartya-code.github.io/Amartya-Weds-Devopriya/">
   <meta property="og:site_name" content="Amartya &amp; Devopriya">
   <meta property="og:title" content="Amartya &amp; Devopriya · Bou-bhaat Reception">
   <meta property="og:description" content="Sunday, 31 January 2027 · 6:30 PM onwards · Pathuriaghata Rajbari (Khelat Bhavan), Kolkata. With love, the Lahiri family. #AmarDevopriya">
-  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image" content="https://devopriyaamartya-code.github.io/Amartya-Weds-Devopriya/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://devopriyaamartya-code.github.io/Amartya-Weds-Devopriya/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A gold palace silhouette on royal maroon with the names Amartya and Devopriya">
@@ -24,7 +28,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Amartya &amp; Devopriya · Bou-bhaat Reception">
   <meta name="twitter:description" content="Sunday, 31 January 2027 · Pathuriaghata Rajbari, Kolkata">
-  <meta name="twitter:image" content="og-image.jpg">
+  <meta name="twitter:image" content="https://devopriyaamartya-code.github.io/Amartya-Weds-Devopriya/og-image.jpg">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235a0f1c'/%3E%3Cpath d='M32 10c7 9 7 26 0 40c-7-14-7-31 0-40z' fill='none' stroke='%23e8cf8a' stroke-width='3'/%3E%3Cpath d='M32 50C20 44 12 34 12 24c9 2 16 10 20 26zm0 0c12-6 20-16 20-26c-9 2-16 10-20 26z' fill='none' stroke='%23c9a14a' stroke-width='3'/%3E%3C/svg%3E">
 
@@ -144,6 +148,7 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+      <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9.5 12V5.2a1.5 1.5 0 0 1 3 0V11m0-1.3a1.5 1.5 0 0 1 3 0V11.5m0-.8a1.5 1.5 0 0 1 3 0v4.1a6.2 6.2 0 0 1-6.2 6.2h-.6a5.6 5.6 0 0 1-4.6-2.5l-2.4-3.6a1.5 1.5 0 0 1 2.4-1.8l2.4 2.6"/><path d="M6.5 5.5a4.5 4.5 0 0 1 9 0" stroke-opacity=".5"/></symbol>
       <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 7h14M5 17h14"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="17" r="2" fill="currentColor"/></symbol>
     </defs>
   </svg>
@@ -178,11 +183,16 @@
       </h1>
       <p class="intro__date" data-i18n="intro.date">Sunday · 31 January 2027</p>
 
-      <button type="button" class="btn btn--gold btn--open" id="openInvite">
-        <span class="btn__shine" aria-hidden="true"></span>
-        <span data-i18n="intro.open">Open Invitation</span>
-      </button>
-      <p class="intro__hint" data-i18n="intro.hint">Tap to open · best enjoyed with sound on</p>
+      <div class="pull" id="pull">
+        <span class="pull__hook" aria-hidden="true"></span>
+        <span class="pull__cord" aria-hidden="true"></span>
+        <button type="button" class="pull__tassel" id="openInvite" aria-label="Pull the tassel to open the invitation" data-i18n-aria="intro.pullAria">
+          <span class="pull__art" data-art="tassel" aria-hidden="true"></span>
+        </button>
+        <span class="pull__arrow" aria-hidden="true"></span>
+      </div>
+      <p class="intro__pull" data-i18n="intro.pull">Pull the tassel to open</p>
+      <p class="intro__hint" data-i18n="intro.hint">or simply tap it · best enjoyed with sound on</p>
     </div>
   </div>
 
@@ -203,8 +213,8 @@
     <!-- ============ HERO ============ -->
     <section class="section section--dark hero" id="home" aria-labelledby="heroTitle">
       <div class="hero__mandala" data-art="mandala" data-parallax="-0.15" aria-hidden="true"></div>
-      <div class="hero__shankha hero__shankha--l" data-art="shankha" aria-hidden="true"></div>
-      <div class="hero__shankha hero__shankha--r" data-art="shankha" aria-hidden="true"></div>
+      <button type="button" class="hero__shankha hero__shankha--l" aria-label="Blow the shankha" data-i18n-aria="hero.shankhaAria"><span data-art="shankha"></span></button>
+      <button type="button" class="hero__shankha hero__shankha--r" aria-label="Blow the shankha" data-i18n-aria="hero.shankhaAria"><span data-art="shankha"></span></button>
 
       <div class="hero__inner">
         <p class="prajapati-line hero__prajapati" lang="bn" data-reveal>॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</p>
@@ -218,15 +228,17 @@
         <p class="hero__date" data-reveal style="--d:.6s"><time datetime="2027-01-31T18:30+05:30" data-i18n="hero.date">31 · 01 · 2027</time></p>
         <p class="hero__venue" data-reveal style="--d:.7s" data-i18n="hero.venue">Pathuriaghata Rajbari · Kolkata</p>
         <p class="hashtag" data-reveal style="--d:.8s">#AmarDevopriya</p>
+        <p class="tap-hint tap-hint--hero" data-reveal style="--d:1s"><svg class="icon" aria-hidden="true"><use href="#i-tap"/></svg><span data-i18n="hero.shankhaHint">Tap a shankha to bless the couple</span></p>
       </div>
 
       <div class="hero__lotus" data-art="lotus" aria-hidden="true"></div>
-      <a class="scroll-cue" href="#invitation"><span data-i18n="hero.scroll">Scroll</span><i aria-hidden="true"></i></a>
+      <a class="scroll-cue" href="#invitation"><span data-i18n="hero.scroll">Scroll to begin</span><i aria-hidden="true"></i></a>
     </section>
 
     <!-- ============ INVITATION WORDING ============ -->
     <section class="section section--light invitation" id="invitation" aria-labelledby="invTitle">
-      <article class="inv-card" data-reveal="scale">
+      <div class="envelope is-sealed" id="envelope" data-reveal="scale">
+      <article class="inv-card" id="invCard">
         <span class="inv-card__corner inv-card__corner--tl" aria-hidden="true"></span>
         <span class="inv-card__corner inv-card__corner--tr" aria-hidden="true"></span>
         <span class="inv-card__corner inv-card__corner--bl" aria-hidden="true"></span>
@@ -260,6 +272,21 @@
         <p class="inv-signoff" data-i18n="inv.signoff">With warm regards,<br><strong>The Lahiri Family</strong></p>
         <p class="inv-memory"><span class="inv-memory__diya" data-art="diya" aria-hidden="true"></span><span data-i18n="inv.memory">With the eternal blessings of Late Soumen Roy</span></p>
       </article>
+        <div class="envelope__cover" id="envelopeCover">
+          <span class="envelope__half envelope__half--l" aria-hidden="true"></span>
+          <span class="envelope__half envelope__half--r" aria-hidden="true"></span>
+          <div class="envelope__front">
+            <p class="prajapati-line" lang="bn">॥ শুভ বিবাহ ॥</p>
+            <p class="envelope__to" data-i18n="env.to">An invitation for you &amp; your family</p>
+            <button type="button" class="seal" id="sealBtn" aria-controls="invCard" aria-expanded="false" aria-label="Break the seal to open the invitation" data-i18n-aria="env.sealAria">
+              <span class="seal__half seal__half--l"><span class="seal__mono">A<i>&amp;</i>D</span></span>
+              <span class="seal__half seal__half--r"><span class="seal__mono">A<i>&amp;</i>D</span></span>
+            </button>
+            <p class="tap-hint"><svg class="icon" aria-hidden="true"><use href="#i-tap"/></svg><span data-i18n="env.hint">Tap the seal to open</span></p>
+            <p class="envelope__from" data-i18n="env.from">With love, the Lahiri family</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============ THE COUPLE ============ -->
@@ -295,10 +322,16 @@
             <div class="portrait__glow" aria-hidden="true"></div>
             <div class="portrait__frame">
               <div class="portrait__art" id="bridePortrait" data-art="bride" role="img" aria-label="Gold line-art portrait of the bride wearing a mukut and chandan"></div>
+              <button type="button" class="veil" id="veilBtn" aria-label="Lower the betel leaves for Shubhodrishti" data-i18n-aria="veil.aria">
+                <span class="veil__leaf veil__leaf--l" data-art="leaf"></span>
+                <span class="veil__leaf veil__leaf--r" data-art="leaf"></span>
+                <span class="tap-hint tap-hint--veil"><svg class="icon" aria-hidden="true"><use href="#i-tap"/></svg><span data-i18n="veil.hint">Tap for Shubhodrishti</span></span>
+              </button>
             </div>
           </div>
           <figcaption class="person__caption">
             <p class="person__role" data-i18n="couple.brideRole">The Bride</p>
+            <p class="veil-note" id="veilNote" data-i18n="veil.note" hidden>Shubhodrishti — the first auspicious glance</p>
             <h3 class="person__name" data-i18n="couple.brideName">Devopriya Roy</h3>
             <p class="person__parents" data-i18n="couple.brideParents">Daughter of Late Soumen Roy &amp; Mrs. Shrabani Roy</p>
           </figcaption>
@@ -483,11 +516,6 @@
             <input id="rPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" data-i18n-ph="rsvp.phonePh" placeholder="10-digit mobile number" aria-describedby="rPhoneErr">
             <p class="field__error" id="rPhoneErr" aria-live="polite"></p>
           </div>
-          <div class="field">
-            <label for="rEmail" data-i18n="rsvp.email">Email (optional)</label>
-            <input id="rEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="name@email.com" aria-describedby="rEmailErr">
-            <p class="field__error" id="rEmailErr" aria-live="polite"></p>
-          </div>
 
           <fieldset class="field field--choice">
             <legend data-i18n="rsvp.attend">Will you attend?</legend>
@@ -571,9 +599,11 @@
           <div class="royal-card__crest" data-art="mukut" aria-hidden="true"></div>
           <p class="royal-card__label" data-i18n="family.brideSide">The Bride’s Parents</p>
           <div class="royal-card__memory">
-            <span class="royal-card__diya" data-art="diya" aria-hidden="true"></span>
+            <button type="button" class="diya-btn" id="diyaBtn" aria-pressed="false" aria-label="Light a lamp in his memory" data-i18n-aria="diya.aria"><span class="royal-card__diya" data-art="diya"></span></button>
             <h3 class="royal-card__name" data-i18n="family.bFather">Late Soumen Roy</h3>
             <p class="royal-card__note" data-i18n="family.memory">Forever in our hearts, his blessings light the way</p>
+            <p class="tap-hint tap-hint--diya" id="diyaHint"><svg class="icon" aria-hidden="true"><use href="#i-tap"/></svg><span data-i18n="diya.hint">Tap the lamp to light it in his memory</span></p>
+            <p class="diya-lit" id="diyaLit" data-i18n="diya.lit" hidden>A lamp now glows in his memory</p>
           </div>
           <span class="royal-card__amp" aria-hidden="true">&amp;</span>
           <h3 class="royal-card__name" data-i18n="family.bMother">Mrs. Shrabani Roy</h3>
