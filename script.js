@@ -16,7 +16,7 @@
       end: '2027-01-31T23:00:00+05:30', // used for calendar invites and the "live" window
       title: 'Bou-bhaat Reception · Amartya & Devopriya',
       location: 'Pathuriaghata Rajbari (Khelat Bhavan), 47 Pathuria Ghat Street, Pathuriaghata, North Kolkata, West Bengal 700006',
-      description: 'The Lahiri family warmly invites you to the Bou-bhaat reception of Amartya & Devopriya.\n' +
+      description: 'Lahiri family warmly invites you to the Bou-bhaat reception of Amartya & Devopriya.\n' +
         'Reception: 6:30 PM onwards · Dinner: 7:30 PM onwards\n' +
         'Nearest metro: Girish Park (Blue Line) · Landmark: Natun Bazar · Parking & valet available\n' +
         'RSVP: Mrs. Keya Lahiri, +91 94323 00411\n' +
@@ -110,12 +110,12 @@
     'inv.closing': '-র শুভ বিবাহ উপলক্ষে আয়োজিত বৌভাত ও প্রীতিভোজের অনুষ্ঠানে আপনার সবান্ধব উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।',
     'inv.metaDate': 'রবিবার, ৩১ জানুয়ারি ২০২৭',
     'inv.metaTime': 'সন্ধ্যা ৬:৩০ থেকে',
-    'inv.metaVenue': 'পাথুরিয়াঘাটা রাজবাড়ি (খেলাত ভবন), কলকাতা',
+    'inv.metaVenue': 'পাথুরিয়াঘাটা রাজবাড়ি (খেলাৎ ভবন), কলকাতা',
     'inv.signoff': 'বিনীত,<br><strong>লাহিড়ী পরিবার</strong>',
     'couple.kicker': 'শুভ পরিণয়',
     'couple.title': 'নবদম্পতি',
     'couple.sub': 'দুটি হৃদয়, একটি পথচলা',
-    'couple.groomRole': 'বর',
+    'couple.groomRole': 'পাত্র',
     'couple.groomName': 'অমর্ত্য লাহিড়ী',
     'couple.groomParents': 'শ্রী অশোক কুমার লাহিড়ী ও শ্রীমতী কেয়া লাহিড়ী-র পুত্র',
     'couple.brideRole': 'নববধূ',
@@ -125,14 +125,14 @@
     'story.title': 'আমাদের গল্প',
     'story.sub': 'সময়ের পাতায় ধীরে ধীরে লেখা',
     'story.d1': '২০১৫',
-    'story.t1': 'যেখানে শুরু',
-    'story.p1': 'সেন্ট্রাল মডার্ন স্কুলের সহপাঠী। একই হাজিরা খাতায় দুটি নাম — তখনও শুধুই চেনা।',
+    'story.t1': 'যপ্রথম দেখা',
+    'story.p1': 'সেন্ট্রাল মডার্ন স্কুলের সহপাঠী। প্রতিদিন একই ক্লাসে উপস্থিতি, অথচ একে অপরের জীবনে তখনও কেবলই একটি নাম মাত্র।',
     'story.d2': '২০১৮',
     'story.t2': 'আবার দেখা',
-    'story.p2': 'স্কুলের পর দুজনের পথ আলাদা হয়ে গিয়েছিল। তারপর হঠাৎই, একেবারে অপ্রত্যাশিতভাবে, ভালোবাসা খুঁজে নিল তাদের।',
+    'story.p2': 'স্কুল শেষ, পথও আলাদা। দুজনেই ব্যস্ত হয়ে পড়েছিল নিজেদের জীবনে। অথচ কোথাও যেন সময় তাদের জন্য এক অদেখা মুহূর্ত জমিয়ে রেখেছিল—যেখানে ভালোবাসা নিঃশব্দে এসে হাত ধরেছিল দুজনের।',
     'story.d3': '১৯ মার্চ ২০১৮',
     'story.t3': 'মনের কথা',
-    'story.p3': 'সব সাহস জড়ো করে হোয়াটসঅ্যাপে মনের কথা জানাল সে — সঙ্গে নিজের গলায় গাওয়া রবীন্দ্রসংগীত, <em>“আমারো পরাণো যাহা চায়”</em>।',
+    'story.p3': 'অনেকদিনের না-বলা অনুভূতিগুলো একদিন সাহসের রূপ নিল। হোয়াটসঅ্যাপে মনের কথা জানাল সে, আর সঙ্গে পাঠাল নিজের কণ্ঠে গাওয়া রবীন্দ্রসংগীত—<em>“আমারো পরাণো যাহা চায়”</em>। যেন গানটাই হয়ে উঠল ভালোবাসার প্রথম চিঠি।',
     'story.d4': 'বৃহস্পতিবার, ২৮ জানুয়ারি ২০২৭',
     'story.t4': 'শুভ বিবাহ',
     'story.p4': 'সাত পাকে বাঁধা পড়া, সারাজীবনের অঙ্গীকার — ক্যালকাটা কুইন ব্যাঙ্কোয়েট, আগরপাড়া।',
@@ -148,7 +148,7 @@
     'details.dinnerLabel': 'প্রীতিভোজ',
     'details.dinner': 'সন্ধ্যা ৭:৩০ থেকে',
     'details.venueLabel': 'স্থান',
-    'details.venue': 'পাথুরিয়াঘাটা রাজবাড়ি<br><span class="card__sub">(খেলাত ভবন)</span>',
+    'details.venue': 'পাথুরিয়াঘাটা রাজবাড়ি<br><span class="card__sub">(খেলাৎ ভবন)</span>',
     'details.addressLabel': 'ঠিকানা',
     'details.address': '৪৭ পাথুরিয়াঘাটা স্ট্রিট, পাথুরিয়াঘাটা,<br>উত্তর কলকাতা, পশ্চিমবঙ্গ ৭০০০০৬',
     'details.parkingLabel': 'পার্কিং',
