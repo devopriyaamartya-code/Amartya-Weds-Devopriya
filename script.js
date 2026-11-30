@@ -38,6 +38,11 @@
       builtInTitle: { en: 'Raga Bhupali · esraj-style instrumental', bn: 'রাগ ভূপালি · এসরাজ-ধাঁচের যন্ত্রসংগীত' },
       volume: 0.7
     },
+    // Sound effects from your own files (next to index.html). If a file is missing,
+    // the built-in sound is used. conch = the shankhas on the home screen.
+    sounds: {
+      conch: { files: ['conch.mp3', 'conch.m4a', 'conch.MP3'], volume: 0.9 }
+    },
     gallery: {
       // Couple photos: upload photo1.jpg, photo2.jpg, photo3.jpg … (numbered without gaps).
       // When at least one is found, the gallery becomes "Our Moments" and shows only your photos.
@@ -102,7 +107,7 @@
     'inv.with': '-র সহিত',
     'inv.bride': 'কল্যাণীয়া দেবপ্রিয়া',
     'inv.daughter': 'স্বর্গীয় সৌমেন রায় ও শ্রীমতী শ্রাবণী রায়-এর কন্যা',
-    'inv.closing': '-র শুভ বিবাহ উপলক্ষে আয়োজিত বৌভাত ও প্রীতিভোজের অনুষ্ঠানে আপনার/আপনাদের উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।',
+    'inv.closing': '-র শুভ বিবাহ উপলক্ষে আয়োজিত বৌভাত ও প্রীতিভোজের অনুষ্ঠানে আপনার সবান্ধব উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।',
     'inv.metaDate': 'রবিবার, ৩১ জানুয়ারি ২০২৭',
     'inv.metaTime': 'সন্ধ্যা ৬:৩০ থেকে',
     'inv.metaVenue': 'পাথুরিয়াঘাটা রাজবাড়ি (খেলাত ভবন), কলকাতা',
@@ -121,20 +126,20 @@
     'story.title': 'আমাদের গল্প',
     'story.sub': 'সময়ের পাতায় ধীরে ধীরে লেখা',
     'story.d1': '২০১৫',
-    'story.t1': 'প্রথম দেখা',
-    'story.p1': 'সেন্ট্রাল মডার্ন স্কুলের সহপাঠী। প্রতিদিন একই ক্লাসে উপস্থিতি, অথচ একে অপরের জীবনে তখনও কেবলই একটি নাম মাত্র।',
+    'story.t1': 'যেখানে শুরু',
+    'story.p1': 'সেন্ট্রাল মডার্ন স্কুলের সহপাঠী। একই হাজিরা খাতায় দুটি নাম — তখনও শুধুই চেনা।',
     'story.d2': '২০১৮',
     'story.t2': 'আবার দেখা',
-    'story.p2': 'স্কুল শেষ, পথও আলাদা। দুজনেই ব্যস্ত হয়ে পড়েছিল নিজেদের জীবনে। অথচ কোথাও যেন সময় তাদের জন্য এক অদেখা মুহূর্ত জমিয়ে রেখেছিল—যেখানে ভালোবাসা নিঃশব্দে এসে হাত ধরেছিল দুজনের।',
+    'story.p2': 'স্কুলের পর দুজনের পথ আলাদা হয়ে গিয়েছিল। তারপর হঠাৎই, একেবারে অপ্রত্যাশিতভাবে, ভালোবাসা খুঁজে নিল তাদের।',
     'story.d3': '১৯ মার্চ ২০১৮',
     'story.t3': 'মনের কথা',
-    'story.p3': 'অনেকদিনের না-বলা অনুভূতিগুলো একদিন সাহসের রূপ নিল। হোয়াটসঅ্যাপে মনের কথা জানাল সে, আর সঙ্গে পাঠাল নিজের কণ্ঠে গাওয়া রবীন্দ্রসংগীত—<em>“আমারো পরাণো যাহা চায়”</em>। যেন গানটাই হয়ে উঠল ভালোবাসার প্রথম চিঠি।',
+    'story.p3': 'সব সাহস জড়ো করে হোয়াটসঅ্যাপে মনের কথা জানাল সে — সঙ্গে নিজের গলায় গাওয়া রবীন্দ্রসংগীত, <em>“আমারো পরাণো যাহা চায়”</em>।',
     'story.d4': 'বৃহস্পতিবার, ২৮ জানুয়ারি ২০২৭',
     'story.t4': 'শুভ বিবাহ',
     'story.p4': 'সাত পাকে বাঁধা পড়া, সারাজীবনের অঙ্গীকার — ক্যালকাটা কুইন ব্যাঙ্কোয়েট, আগরপাড়া।',
     'story.d5': 'রবিবার, ৩১ জানুয়ারি ২০২৭',
     'story.t5': 'বৌভাত',
-    'story.p5': 'দেবপ্রিয়াকে লাহিড়ী পরিবারের বধূরূপে বরণ করে নেওয়ার এই আনন্দঘন সন্ধ্যায়, আপনাদের সাদর আমন্ত্রণ জানাই। আপনাদের স্নেহ, আশীর্বাদ ও উপস্থিতিতেই আমাদের এই শুভ অনুষ্ঠান সম্পূর্ণতা লাভ করবে।',
+    'story.p5': 'লাহিড়ী পরিবারে দেবপ্রিয়াকে বরণ করে নেওয়ার সন্ধ্যা — আপনার উপস্থিতিই হবে আমাদের সেরা উপহার।',
     'details.kicker': 'শুভ অনুষ্ঠান',
     'details.title': 'উৎসবের সন্ধ্যা',
     'details.dateLabel': 'তারিখ',
@@ -1812,12 +1817,51 @@
       } catch (e) { useBuiltIn(); }
     }
 
+    // Your own sound effects (e.g. conch.mp3), decoded once so they play instantly on tap
+    const customSounds = {}; // kind -> AudioBuffer, or null if not found
+    const playing$ = {};     // kind -> currently playing source (so repeated taps restart it)
+    function decode(arrayBuffer) {
+      return new Promise((resolve, reject) => {
+        const p = ctx.decodeAudioData(arrayBuffer, resolve, reject); // callback form for older Safari
+        if (p && p.then) p.then(resolve, reject);
+      });
+    }
+    async function loadCustomSounds() {
+      const cfg = CONFIG.sounds || {};
+      for (const kind of Object.keys(cfg)) {
+        if (kind in customSounds) continue;
+        customSounds[kind] = null;
+        for (const file of cfg[kind].files || []) {
+          try {
+            const res = await fetch(file, { cache: 'force-cache' });
+            if (!res.ok) continue;
+            customSounds[kind] = await decode(await res.arrayBuffer());
+            break;
+          } catch (e) { /* try the next file name */ }
+        }
+      }
+    }
+    function playCustom(kind) {
+      const buf = customSounds[kind];
+      if (!buf) return false;
+      if (playing$[kind]) { try { playing$[kind].stop(); } catch (e) { /* already stopped */ } }
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = buf;
+      g.gain.value = (CONFIG.sounds[kind] && CONFIG.sounds[kind].volume) || 1;
+      src.connect(g); g.connect(sfxBus);
+      src.start(ctx.currentTime + .02);
+      playing$[kind] = src;
+      src.onended = () => { if (playing$[kind] === src) playing$[kind] = null; };
+      return true;
+    }
+
     const api = {
       start() {
         if (started) return;
         started = true;
         if (!build()) return;
         loadOwnSong();
+        loadCustomSounds();
         nextPluck = ctx.currentTime + .15;
         nextNote = ctx.currentTime + 3;
         play();
@@ -1826,9 +1870,10 @@
         api.relabel();
       },
       sfx(kind) {
-        if (!build() || muted || !SFX[kind]) return;
+        if (!build() || muted) return;
         if (ctx.state !== 'running' && ctx.resume) ctx.resume();
-        SFX[kind](ctx.currentTime + .03);
+        if (playCustom(kind)) return;          // your own file, if uploaded
+        if (SFX[kind]) SFX[kind](ctx.currentTime + .03); // otherwise the built-in sound
       },
       relabel() {
         const title = mode === 'file' ? CONFIG.music.title : CONFIG.music.builtInTitle;
