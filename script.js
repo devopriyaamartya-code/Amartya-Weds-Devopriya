@@ -16,7 +16,7 @@
       end: '2027-01-31T23:00:00+05:30', // used for calendar invites and the "live" window
       title: 'Bou-bhaat Reception · Amartya & Devopriya',
       location: 'Pathuriaghata Rajbari (Khelat Bhavan), 47 Pathuria Ghat Street, Pathuriaghata, North Kolkata, West Bengal 700006',
-      description: 'Lahiri family warmly invites you to the Bou-bhaat reception of Amartya & Devopriya.\n' +
+      description: 'The Lahiri family warmly invites you to the Bou-bhaat reception of Amartya & Devopriya.\n' +
         'Reception: 6:30 PM onwards · Dinner: 7:30 PM onwards\n' +
         'Nearest metro: Girish Park (Blue Line) · Landmark: Natun Bazar · Parking & valet available\n' +
         'RSVP: Mrs. Keya Lahiri, +91 94323 00411\n' +
@@ -55,7 +55,7 @@
       },
       // Illustrations shown until your photos are uploaded
       illustrations: [
-      { art: 'palace', layout: 'wide', title: { en: 'The Rajbari', bn: 'রাজবাড়ি' }, text: { en: 'Pathuriaghata Rajbari — where we celebrate', bn: 'পাথুরিয়াঘাটা রাজবাড়ি — উৎসবের ঠিকানা' } },
+      { art: 'palace', layout: 'wide', title: { en: 'The Rajbari', bn: 'রাজবাড়ি' }, text: { en: 'A heritage rajbari, where we celebrate', bn: 'ঐতিহ্যবাহী রাজবাড়ি — উৎসবের ঠিকানা' } },
       { art: 'shankha', title: { en: 'Shankha', bn: 'শঙ্খ' }, text: { en: 'The conch that heralds every auspicious beginning', bn: 'প্রতিটি শুভ সূচনার শঙ্খধ্বনি' } },
       { art: 'lotus', layout: 'tall', title: { en: 'Padma', bn: 'পদ্ম' }, text: { en: 'Purity, grace and new beginnings', bn: 'শুদ্ধতা, সৌন্দর্য ও নতুন শুরু' } },
       { art: 'alpana', title: { en: 'Alpana', bn: 'আলপনা' }, text: { en: 'Rice-paste patterns that welcome the bride home', bn: 'নববধূকে বরণ করার আলপনা' } },
@@ -76,7 +76,6 @@
     'name.groom': 'অমর্ত্য',
     'amp': 'ও',
     'name.bride': 'দেবপ্রিয়া',
-    'intro.date': 'রবিবার · ৩১ জানুয়ারি ২০২৭',
     'intro.hint': 'অথবা শুধু স্পর্শ করুন · সুরসহ উপভোগ করুন',
     'intro.pull': 'খুলতে দড়িটি নিচে টানুন',
     'intro.pullAria': 'আমন্ত্রণপত্র খুলতে দড়িটি টানুন',
@@ -84,7 +83,7 @@
     'hero.shankhaHint': 'শাঁখ বাজিয়ে আশীর্বাদ জানান',
     'env.to': 'আপনার ও আপনার পরিবারের জন্য আমন্ত্রণ',
     'env.sealAria': 'সিলমোহর ভেঙে আমন্ত্রণপত্র খুলুন',
-    'env.hint': 'সিলমোহরে চাপ দিয়ে খুলুন',
+    'env.hint': 'সিলমোহরে স্পর্শ করে খুলুন',
     'env.from': 'ভালোবাসায়, লাহিড়ী পরিবার',
     'veil.aria': 'শুভদৃষ্টির জন্য পানপাতা সরান',
     'veil.hint': 'শুভদৃষ্টির জন্য ছবিটি স্পর্শ করুন',
@@ -93,23 +92,18 @@
     'diya.lit': 'তাঁর স্মৃতিতে প্রদীপ জ্বলছে',
     'gallery.titlePhotos': 'আমাদের মুহূর্ত',
     'gallery.subPhotos': 'পুরো পর্দায় দেখতে যে-কোনো ছবিতে চাপুন',
-    'topbar.tag': '৩১ · ০১ · ২০২৭',
+    'topbar.tag': 'শুভ বৌভাত',
     'hero.kicker': 'শুভ বৌভাত',
-    'hero.date': '৩১ · ০১ · ২০২৭',
-    'hero.venue': 'পাথুরিয়াঘাটা রাজবাড়ি · কলকাতা',
     'hero.scroll': 'শুরু করতে নিচে দেখুন',
     'inv.title': 'সানন্দ আমন্ত্রণ',
     'inv.mantra': '“তোমার এই হৃদয় আমার হোক, আমার এই হৃদয় তোমার হোক।” — বিবাহের মন্ত্র',
     'inv.hosts': 'শ্রী অশোক কুমার লাহিড়ী ও শ্রীমতী কেয়া লাহিড়ী',
-    'inv.request': 'সবিনয় নিবেদন করেন যে, তাঁদের পুত্র',
+    'inv.request': 'সবিনয় নিবেদন করছেন যে, তাঁদের পুত্র',
     'inv.groom': 'শ্রীমান অমর্ত্য',
     'inv.with': '-র সহিত',
     'inv.bride': 'কল্যাণীয়া দেবপ্রিয়া',
     'inv.daughter': 'স্বর্গীয় সৌমেন রায় ও শ্রীমতী শ্রাবণী রায়-এর কন্যা',
     'inv.closing': '-র শুভ বিবাহ উপলক্ষে আয়োজিত বৌভাত ও প্রীতিভোজের অনুষ্ঠানে আপনার সবান্ধব উপস্থিতি ও আশীর্বাদ একান্ত কাম্য।',
-    'inv.metaDate': 'রবিবার, ৩১ জানুয়ারি ২০২৭',
-    'inv.metaTime': 'সন্ধ্যা ৬:৩০ থেকে',
-    'inv.metaVenue': 'পাথুরিয়াঘাটা রাজবাড়ি (খেলাৎ ভবন), কলকাতা',
     'inv.signoff': 'বিনীত,<br><strong>লাহিড়ী পরিবার</strong>',
     'couple.kicker': 'শুভ পরিণয়',
     'couple.title': 'নবদম্পতি',
@@ -131,11 +125,11 @@
     'story.p2': 'স্কুল শেষ, পথও আলাদা। দুজনেই ব্যস্ত হয়ে পড়েছিল নিজেদের জীবনে। অথচ কোথাও যেন সময় তাদের জন্য এক অদেখা মুহূর্ত জমিয়ে রেখেছিল—যেখানে ভালোবাসা নিঃশব্দে এসে হাত ধরেছিল দুজনের।',
     'story.d3': '১৯ মার্চ ২০১৮',
     'story.t3': 'মনের কথা',
-    'story.p3': 'অনেকদিনের না-বলা অনুভূতিগুলো একদিন সাহসের রূপ নিল। হোয়াটসঅ্যাপে মনের কথা জানাল সে, আর সঙ্গে পাঠাল নিজের কণ্ঠে গাওয়া রবীন্দ্রসংগীত—<em>“আমার পরান যাহা চায়”</em>। যেন গানটাই হয়ে উঠল ভালোবাসার প্রথম চিঠি।',
+    'story.p3': 'অনেকদিনের না-বলা অনুভূতিগুলো একদিন সাহসের রূপ নিল। হোয়াটসঅ্যাপে মনের কথা জানাল সে, আর সঙ্গে পাঠাল নিজের কণ্ঠে গাওয়া রবীন্দ্রসংগীত—<em>“আমার পরান যাহা চায়”</em>। যেন গানটাই হয়ে উঠল ভালোবাসার প্রথম চিঠি',
     'story.d4': 'বৃহস্পতিবার, ২৮ জানুয়ারি ২০২৭',
     'story.t4': 'শুভ বিবাহ',
     'story.p4': 'সাত পাকে বাঁধা পড়া, সারাজীবনের অঙ্গীকার — ক্যালকাটা কুইন ব্যাঙ্কোয়েট, আগরপাড়া।',
-    'story.d5': 'রবিবার, ৩১ জানুয়ারি ২০২৭',
+    'story.d5': 'পরবর্তী অধ্যায়',
     'story.t5': 'বৌভাত',
     'story.p5': 'লাহিড়ী পরিবারে দেবপ্রিয়াকে বরণ করে নেওয়ার সন্ধ্যা — আপনার উপস্থিতিই হবে আমাদের সেরা উপহার।',
     'details.kicker': 'শুভ অনুষ্ঠান',
@@ -147,7 +141,7 @@
     'details.dinnerLabel': 'প্রীতিভোজ',
     'details.dinner': 'সন্ধ্যা ৭:৩০ থেকে',
     'details.venueLabel': 'স্থান',
-    'details.venue': 'পাথুরিয়াঘাটা রাজবাড়ি<br><span class="card__sub">(খেলাৎ ভবন)</span>',
+    'details.venue': 'পাথুরিয়াঘাটা রাজবাড়ি<br><span class="card__sub">(খেলাত ভবন)</span>',
     'details.addressLabel': 'ঠিকানা',
     'details.address': '৪৭ পাথুরিয়াঘাটা স্ট্রিট, পাথুরিয়াঘাটা,<br>উত্তর কলকাতা, পশ্চিমবঙ্গ ৭০০০০৬',
     'details.parkingLabel': 'পার্কিং',
@@ -1138,7 +1132,7 @@
     // Bottom navigation highlight
     const links = $$('.bottom-nav__link');
     const pill = $('.bottom-nav__pill');
-    const map = { home: 'home', invitation: 'home', couple: 'story', story: 'story', details: 'details', venue: 'details', 'save-date': 'details', rsvp: 'rsvp', gallery: 'rsvp', family: 'wishes', wishes: 'wishes' };
+    const map = { home: 'home', invitation: 'home', couple: 'story', story: 'story', family: 'story', wishes: 'wishes', gallery: 'wishes', details: 'details', venue: 'details', 'save-date': 'details', rsvp: 'rsvp' };
     const setActive = key => {
       links.forEach((a, i) => {
         const on = a.dataset.nav === key;

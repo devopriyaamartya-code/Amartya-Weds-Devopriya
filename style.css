@@ -647,7 +647,11 @@ html:not(.js) .intro { display: none; }
 .inv-meta::after { bottom: 0; }
 .inv-meta p { display: flex; align-items: center; gap: 10px; font-size: 1.06rem; color: var(--maroon-800); }
 .inv-meta .icon { color: var(--gold-700); }
-.inv-signoff { font-style: italic; line-height: 1.5; }
+.inv-signoff { position: relative; margin-top: 28px; padding-top: 26px; font-style: italic; line-height: 1.5; }
+.inv-signoff::before {
+  content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 14px;
+  background: var(--kolka) repeat-x center / 28px 14px;
+}
 .inv-signoff strong { font-family: var(--f-display); font-style: normal; font-weight: 600; letter-spacing: .08em; color: var(--maroon-700); }
 .inv-memory {
   display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -1071,6 +1075,12 @@ html:not(.js) .intro { display: none; }
 .a-dots { fill: none; stroke: url(#gGold); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: .1 6; }
 .section--light .a-gold { stroke: #a77c2c; }
 .section--light .a-dot { fill: #a77c2c; }
+/* Keep bright gold on maroon tiles and darker gold on ivory cards, whatever the section colour */
+.section--light .g-item .a-gold { stroke: url(#gGold); }
+.section--light .g-item .a-dot { fill: url(#gGold); }
+.royal-card .a-gold { stroke: #a77c2c; }
+.royal-card .a-dot { fill: #a77c2c; }
+.section--dark .blessing p { color: var(--gold-100); }
 
 /* Lotus bloom */
 .lotus .petal { transform-box: view-box; transform-origin: 100px 140px; transform: rotate(0deg) scale(.32, .55); transition: transform 1.8s var(--ease-back) var(--pd, 0s); }
