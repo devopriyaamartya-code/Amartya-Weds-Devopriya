@@ -412,33 +412,6 @@
       </blockquote>
     </section>
 
-    <!-- ============ GUEST BOOK ============ -->
-    <section class="section section--dark wishes" id="wishes" aria-labelledby="wishesTitle">
-      <header class="section-head" data-reveal>
-        <p class="kicker" data-i18n="wishes.kicker">Shubhechha</p>
-        <h2 class="section-title" id="wishesTitle" data-i18n="wishes.title">Wishes &amp; Blessings</h2>
-        <div class="divider" data-art="divider" aria-hidden="true"></div>
-        <p class="section-sub" data-i18n="wishes.sub">Leave a note for the couple — it reaches the family on WhatsApp.</p>
-      </header>
-
-      <form class="wish-form glass" id="wishForm" novalidate data-reveal="scale">
-        <div class="field">
-          <label for="wName" data-i18n="wishes.name">Your Name</label>
-          <input id="wName" name="name" type="text" autocomplete="name" maxlength="60" required data-i18n-ph="rsvp.namePh" placeholder="Full name">
-        </div>
-        <div class="field">
-          <label for="wText" data-i18n="wishes.wish">Your Wish</label>
-          <textarea id="wText" name="wish" rows="3" maxlength="400" required data-i18n-ph="wishes.wishPh" placeholder="Write a blessing for Amartya &amp; Devopriya…"></textarea>
-        </div>
-        <p class="field__error" id="wErr" aria-live="polite"></p>
-        <button type="submit" class="btn btn--gold btn--block"><span class="btn__shine" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg><span data-i18n="wishes.submit">Send Wish</span></button>
-        <p class="form__note" data-i18n="wishes.note">Your wish is kept on this phone and sent to the family on WhatsApp.</p>
-      </form>
-
-      <ul class="wish-list" id="wishList" aria-live="polite"></ul>
-      <p class="wish-empty" id="wishEmpty" data-i18n="wishes.empty">The first wish could be yours.</p>
-    </section>
-
     <!-- ============ GALLERY ============ -->
     <section class="section section--light gallery" id="gallery" aria-labelledby="galleryTitle">
       <header class="section-head" data-reveal>
@@ -621,6 +594,33 @@
           <button type="button" class="link-btn" id="rsvpAgain" data-i18n="rsvp.again">Send another response</button>
         </div>
       </div>
+    </section>
+
+    <!-- ============ GUEST BOOK ============ -->
+    <section class="section section--dark wishes" id="wishes" aria-labelledby="wishesTitle">
+      <header class="section-head" data-reveal>
+        <p class="kicker" data-i18n="wishes.kicker">Shubhechha</p>
+        <h2 class="section-title" id="wishesTitle" data-i18n="wishes.title">Wishes &amp; Blessings</h2>
+        <div class="divider" data-art="divider" aria-hidden="true"></div>
+        <p class="section-sub" data-i18n="wishes.sub">Leave a note for the couple — it reaches the family on WhatsApp.</p>
+      </header>
+
+      <form class="wish-form glass" id="wishForm" novalidate data-reveal="scale">
+        <div class="field">
+          <label for="wName" data-i18n="wishes.name">Your Name</label>
+          <input id="wName" name="name" type="text" autocomplete="name" maxlength="60" required data-i18n-ph="rsvp.namePh" placeholder="Full name">
+        </div>
+        <div class="field">
+          <label for="wText" data-i18n="wishes.wish">Your Wish</label>
+          <textarea id="wText" name="wish" rows="3" maxlength="400" required data-i18n-ph="wishes.wishPh" placeholder="Write a blessing for Amartya &amp; Devopriya…"></textarea>
+        </div>
+        <p class="field__error" id="wErr" aria-live="polite"></p>
+        <button type="submit" class="btn btn--gold btn--block"><span class="btn__shine" aria-hidden="true"></span><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg><span data-i18n="wishes.submit">Send Wish</span></button>
+        <p class="form__note" data-i18n="wishes.note">Your wish is kept on this phone and sent to the family on WhatsApp.</p>
+      </form>
+
+      <ul class="wish-list" id="wishList" aria-live="polite"></ul>
+      <p class="wish-empty" id="wishEmpty" data-i18n="wishes.empty">The first wish could be yours.</p>
     </section>
   </main>
 
