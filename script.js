@@ -112,7 +112,6 @@
     'inv.metaTime': 'সন্ধ্যা ৬:৩০ থেকে',
     'inv.metaVenue': 'পাথুরিয়াঘাটা রাজবাড়ি (খেলাত ভবন), কলকাতা',
     'inv.signoff': 'বিনীত,<br><strong>লাহিড়ী পরিবার</strong>',
-    'inv.memory': 'স্বর্গীয় সৌমেন রায়-এর অনন্ত আশীর্বাদে',
     'couple.kicker': 'শুভ পরিণয়',
     'couple.title': 'নবদম্পতি',
     'couple.sub': 'দুটি হৃদয়, একটি পথচলা',
@@ -189,9 +188,6 @@
     'rsvp.attend': 'আপনি কি আসছেন?',
     'rsvp.yes': 'অবশ্যই আসছি',
     'rsvp.no': 'আসতে পারছি না',
-    'rsvp.guests': 'অতিথির সংখ্যা (আপনি সহ)',
-    'rsvp.less': 'অতিথি কমান',
-    'rsvp.more': 'অতিথি বাড়ান',
     'rsvp.message': 'নবদম্পতির জন্য বার্তা (ঐচ্ছিক)',
     'rsvp.messagePh': 'আপনার আশীর্বাদ ও শুভেচ্ছা…',
     'rsvp.submit': 'হোয়াটসঅ্যাপে পাঠান',
@@ -257,7 +253,6 @@
       errName: 'Please enter your name.',
       errPhone: 'Please enter a valid phone number.',
       errAttend: 'Please let us know if you can attend.',
-      errGuests: 'Guests must be between 1 and 10.',
       errWish: 'Please write your name and a wish.',
       countLive: 'The celebration has begun — welcome!',
       countPast: 'Thank you for celebrating with us.',
@@ -273,7 +268,7 @@
       rsvpWhen: 'Sunday, 31 January 2027 · Pathuriaghata Rajbari',
       rsvpName: 'Name', rsvpPhone: 'Phone', couple: 'Amartya & Devopriya', photoWord: 'Photo',
       rsvpAttend: 'Attending', rsvpYes: 'Yes, joyfully', rsvpNo: 'Regretfully, no',
-      rsvpGuests: 'Guests', rsvpMsg: 'Message',
+      rsvpMsg: 'Message',
       wishHead: '*A wish for Amartya & Devopriya*',
       doneYes: 'WhatsApp is opening with your RSVP — just tap send. We can’t wait to see you!',
       doneNo: 'WhatsApp is opening with your RSVP — just tap send. You will be missed.'
@@ -282,7 +277,6 @@
       errName: 'অনুগ্রহ করে আপনার নাম লিখুন।',
       errPhone: 'সঠিক ফোন নম্বর লিখুন।',
       errAttend: 'আপনি আসছেন কি না জানান।',
-      errGuests: 'অতিথির সংখ্যা ১ থেকে ১০-এর মধ্যে হতে হবে।',
       errWish: 'নাম ও শুভেচ্ছা দুটোই লিখুন।',
       countLive: 'উৎসব শুরু হয়ে গেছে — স্বাগতম!',
       countPast: 'আমাদের আনন্দে সামিল হওয়ার জন্য ধন্যবাদ।',
@@ -298,7 +292,7 @@
       rsvpWhen: 'রবিবার, ৩১ জানুয়ারি ২০২৭ · পাথুরিয়াঘাটা রাজবাড়ি',
       rsvpName: 'নাম', rsvpPhone: 'ফোন', couple: 'অমর্ত্য ও দেবপ্রিয়া', photoWord: 'ছবি',
       rsvpAttend: 'আসছেন', rsvpYes: 'হ্যাঁ, অবশ্যই', rsvpNo: 'দুঃখিত, আসতে পারছি না',
-      rsvpGuests: 'অতিথি', rsvpMsg: 'বার্তা',
+      rsvpMsg: 'বার্তা',
       wishHead: '*অমর্ত্য ও দেবপ্রিয়ার জন্য শুভেচ্ছা*',
       doneYes: 'হোয়াটসঅ্যাপ খুলছে — শুধু ‘পাঠান’ চাপুন। আপনার অপেক্ষায় রইলাম!',
       doneNo: 'হোয়াটসঅ্যাপ খুলছে — শুধু ‘পাঠান’ চাপুন। আপনাকে মিস করব।'
@@ -1301,13 +1295,11 @@
       const phone = $('#rPhone').value.trim();
       const digits = phone.replace(/\D/g, '');
       const attend = attendValue();
-      const guests = parseInt($('#rGuests').value, 10);
       const fail = (id, errId, key) => { setError(id, errId, m(key)); ok = false; if (!first) first = $('#' + id); };
       if (name.length < 2) fail('rName', 'rNameErr', 'errName'); else setError('rName', 'rNameErr', '');
       if (digits.length < 10 || digits.length > 13) fail('rPhone', 'rPhoneErr', 'errPhone'); else setError('rPhone', 'rPhoneErr', '');
       const attendErr = $('#rAttendErr');
       if (!attend) { attendErr.textContent = m('errAttend'); ok = false; if (!first) first = $('input[name="attend"]', form); } else attendErr.textContent = '';
-      if (attend === 'yes' && (!(guests >= 1) || guests > 10)) fail('rGuests', 'rGuestsErr', 'errGuests'); else setError('rGuests', 'rGuestsErr', '');
       if (first && focus) first.focus();
       return ok;
     }
@@ -1317,25 +1309,14 @@
         `*${m('rsvpName')}:* ${$('#rName').value.trim()}`,
         `*${m('rsvpPhone')}:* ${$('#rPhone').value.trim()}`];
       lines.push(`*${m('rsvpAttend')}:* ${attend === 'yes' ? '✅ ' + m('rsvpYes') : '🙏 ' + m('rsvpNo')}`);
-      if (attend === 'yes') lines.push(`*${m('rsvpGuests')}:* ${$('#rGuests').value}`);
       const msg = $('#rMsg').value.trim();
       if (msg) lines.push('', `*${m('rsvpMsg')}:* ${msg}`);
       return lines.join('\n');
     }
-    function syncGuests() {
-      const no = attendValue() === 'no';
-      $('#guestsField').classList.toggle('is-collapsed', no);
-      $('#rGuests').disabled = no;
-    }
     return {
       init() {
         form = $('#rsvpForm');
-        $$('input[name="attend"]', form).forEach(r => r.addEventListener('change', () => { syncGuests(); $('#rAttendErr').textContent = ''; }));
-        $$('.stepper__btn', form).forEach(b => b.addEventListener('click', () => {
-          const inp = $('#rGuests');
-          inp.value = clamp((parseInt(inp.value, 10) || 1) + Number(b.dataset.step), 1, 10);
-        }));
-        $('#rGuests').addEventListener('change', e => { e.target.value = clamp(parseInt(e.target.value, 10) || 1, 1, 10); });
+        $$('input[name="attend"]', form).forEach(r => r.addEventListener('change', () => { $('#rAttendErr').textContent = ''; }));
         ['rName', 'rPhone'].forEach(id => $('#' + id).addEventListener('input', () => {
           if (field(id).classList.contains('is-invalid')) setError(id, id + 'Err', '');
         }));
@@ -1362,7 +1343,6 @@
         });
         $('#rsvpAgain').addEventListener('click', () => {
           form.reset();
-          syncGuests();
           $('#rsvpDone').hidden = true;
           form.hidden = false;
           $('#rName').focus();
