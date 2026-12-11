@@ -1423,3 +1423,14 @@ html[lang="bn"] :is(.section-sub, .intro__eyebrow, .hero__venue, .person__parent
   }
   .fl, .fx-canvas--ambient { display: none; }
 }
+
+/* ---------- Performance on phones ----------
+   Spinning mandalas are drawn once and turned by the graphics chip instead of being redrawn every frame. */
+.hero__mandala svg, .details__alpana svg, .footer__mandala svg { will-change: transform; }
+/* On touch screens, skip the live background blur behind the top bar and bottom menu.
+   They are already ~90% opaque, so they look the same, but scrolling is much smoother on mid-range phones. */
+@media (hover: none) {
+  .topbar, .bottom-nav, .lang-switch, .music__more { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .topbar { background: linear-gradient(180deg, rgba(42, 6, 16, .96), rgba(42, 6, 16, .86)); }
+  .bottom-nav { background: linear-gradient(180deg, rgba(59, 8, 18, .95), rgba(29, 4, 11, .97)); }
+}

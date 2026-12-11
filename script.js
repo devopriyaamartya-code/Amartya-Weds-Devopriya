@@ -29,7 +29,7 @@
     },
     // Couple portraits: upload groom.jpg and bride.jpg next to index.html.
     // .jpg, .jpeg, .png and .webp are all detected. Until a photo exists, the gold illustration is shown.
-    photos: { groom: 'groom', bride: 'bride' },
+    photos: { groom: 'groom.jpeg', bride: 'bride.jpeg' },  // exact file names load fastest (no guessing)
     // Music: upload your song as music.mp3 (or music.m4a) next to index.html.
     // If no file is found, a built-in raga instrumental plays instead.
     music: {
@@ -47,8 +47,11 @@
       // Couple photos: upload photo1.jpg, photo2.jpg, photo3.jpg … (numbered without gaps).
       // When at least one is found, the gallery becomes "Our Moments" and shows only your photos.
       photos: {
+        // Exact files to show, in order. Listing them lets the gallery show your photos straight away
+        // (no searching for files, and the illustrations never appear). Leave empty to search for photo1, photo2 …
+        files: ['photo1.jpeg', 'photo2.jpeg', 'photo3.jpeg', 'photo4.jpeg'],
         prefix: 'photo',
-        max: 4,   // only photo1 … photo4 are loaded; raise this to show more
+        max: 4,   // only used when files is empty
         // Optional captions, by photo number. Leave empty for no caption.
         // Example:  3: { en: 'Our first trip to Darjeeling', bn: 'আমাদের প্রথম দার্জিলিং ভ্রমণ' },
         captions: {}
@@ -653,6 +656,13 @@
   const EXTS = ['jpg', 'jpeg', 'png', 'webp', 'JPG'];
   function probe(base) {
     return new Promise(resolve => {
+      if (/\.[a-z0-9]{3,4}$/i.test(base)) { // exact file name given: try just that one
+        const img = new Image();
+        img.onload = () => resolve(base);
+        img.onerror = () => resolve(null);
+        img.src = base;
+        return;
+      }
       let i = 0;
       const next = () => {
         if (i >= EXTS.length) { resolve(null); return; }
@@ -1448,14 +1458,19 @@
 
     return {
       init() {
-        build();
-        // Check for photos when the guest gets close to the gallery
-        const section = $('#gallery');
-        const check = () => findPhotos().then(usePhotos);
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { io.disconnect(); check(); } }, { rootMargin: '1600px 0px' });
-          io.observe(section);
-        } else check();
+        const listed = CONFIG.gallery.photos.files || [];
+        if (listed.length) {
+          usePhotos(listed); // show the couple's photos right away
+        } else {
+          build();
+          // Check for photos when the guest gets close to the gallery
+          const section = $('#gallery');
+          const check = () => findPhotos().then(usePhotos);
+          if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { io.disconnect(); check(); } }, { rootMargin: '1600px 0px' });
+            io.observe(section);
+          } else check();
+        }
 
         $('#lbClose').addEventListener('click', close);
         $('#lbPrev').addEventListener('click', () => go(-1));
