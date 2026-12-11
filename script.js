@@ -1354,7 +1354,7 @@
   const Gallery = (() => {
     let index = 0, lastFocus = null, startX = 0, startY = 0, dx = 0, dragging = false, photoMode = false;
     let items = CONFIG.gallery.illustrations;
-    const PHOTO_LAYOUT = ['tall', '', '', '', 'tall', ''];
+    const PHOTO_LAYOUT = ['tall'];  // every photo gets a tall (portrait) frame
     const lb = $('#lightbox');
     const media = $('#lbMedia');
     const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
