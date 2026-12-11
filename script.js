@@ -828,52 +828,77 @@
     }, reduceMotion ? 100 : 2000);
   }
 
-  // The guest pulls the tassel down (or taps it) to open the palace doors
+  // The guest opens the palace doors. Made forgiving on phones:
+  //  - any tap or pull on the rope, the tassel, the "Pull the tassel" text or the gold centre line opens it
+  //  - any swipe up or down (30px or more) anywhere on the opening screen also opens it
   function initIntro() {
+    const intro = $('#intro');
     const pull = $('#pull');
     const tassel = $('#openInvite');
-    const MAX = 120, THRESHOLD = 62;
-    let startY = null, amount = 0, dragged = false;
+    const MAX = 120, SWIPE = 30, CENTRE = 44; // CENTRE: half-width of the tappable strip along the centre line
+    const ROPE = '#pull, .intro__pull, .intro__hint';
+    let startX = null, startY = 0, onRope = false, amount = 0;
     IntroParticles.start();
     introFlowers();
     setTimeout(() => playDraw($('.intro__palace svg')), 300);
 
     const setPull = v => { amount = v; pull.style.setProperty('--pull', v.toFixed(1) + 'px'); };
-    const release = success => {
-      pull.classList.remove('is-dragging', 'is-ready');
-      if (success) {
-        pull.classList.add('is-pulled');
-        openInvitation();
-        setTimeout(() => setPull(0), 260); // spring back up as the doors swing open
-      } else setPull(0);
-    };
-
-    tassel.addEventListener('pointerdown', e => {
+    // Open right away, inside the guest's gesture, so phones allow the music to start
+    const openNow = () => {
       if (opened) return;
-      startY = e.clientY; dragged = false;
-      try { tassel.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-      pull.classList.add('is-dragging');
+      if (amount < 40) { pull.classList.add('is-dragging'); setPull(80); void pull.offsetWidth; } // show a little tug
+      pull.classList.remove('is-dragging', 'is-ready');
+      pull.classList.add('is-pulled');
+      openInvitation();
+      setTimeout(() => setPull(0), 260); // spring back up as the doors swing open
+    };
+    const reset = () => { startX = null; pull.classList.remove('is-dragging', 'is-ready'); setPull(0); };
+
+    function begin(x, y, target) {
+      if (opened || target.closest('.lang-switch')) { startX = null; return; }
+      startX = x; startY = y;
+      onRope = !!target.closest(ROPE) || Math.abs(x - window.innerWidth / 2) <= CENTRE;
+      if (onRope) pull.classList.add('is-dragging');
+    }
+    function move(x, y) {
+      if (startX === null || !onRope) return;
+      const dy = Math.max(0, y - startY);
+      setPull(MAX * (1 - Math.exp(-dy / MAX))); // the rope stretches as it is pulled
+      pull.classList.toggle('is-ready', amount >= 30);
+    }
+    function end(x, y) {
+      if (startX === null) return false;
+      const moved = Math.max(Math.abs(x - startX), Math.abs(y - startY));
+      const ok = onRope || moved >= SWIPE; // rope: any tap or pull; elsewhere: a swipe
+      startX = null;
+      if (ok) { openNow(); return true; }
+      reset();
+      return false;
+    }
+
+    // Touch screens
+    intro.addEventListener('touchstart', e => {
+      if (e.touches.length > 1) { startX = null; return; }
+      const t = e.touches[0];
+      begin(t.clientX, t.clientY, e.target);
+    }, { passive: true });
+    intro.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, { passive: true });
+    intro.addEventListener('touchend', e => {
+      const t = e.changedTouches[0];
+      if (t && end(t.clientX, t.clientY) && e.cancelable) e.preventDefault(); // no extra click afterwards
+    }, { passive: false });
+    intro.addEventListener('touchcancel', e => {
+      const t = e.changedTouches[0];
+      if (onRope && t) end(t.clientX, t.clientY); else reset();
     });
-    tassel.addEventListener('pointermove', e => {
-      if (startY === null) return;
-      const dy = Math.max(0, e.clientY - startY);
-      if (dy > 6) dragged = true;
-      setPull(MAX * (1 - Math.exp(-dy / MAX))); // rubber-band feel
-      pull.classList.toggle('is-ready', amount >= THRESHOLD);
-    });
-    tassel.addEventListener('pointerup', () => {
-      if (startY === null) return;
-      startY = null;
-      release(dragged && amount >= THRESHOLD);
-    });
-    tassel.addEventListener('pointercancel', () => { startY = null; release(false); });
-    // A simple tap (or Enter / Space on a keyboard) also opens it
-    tassel.addEventListener('click', () => {
-      if (opened || dragged) { dragged = false; return; }
-      setPull(80);
-      pull.classList.add('is-dragging');
-      requestAnimationFrame(() => release(true));
-    });
+
+    // Mouse and pen
+    intro.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') begin(e.clientX, e.clientY, e.target); });
+    window.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', e => { if (e.pointerType !== 'touch') end(e.clientX, e.clientY); });
+
+    // Keyboard (Enter / Space on the tassel) and any other click on it
+    tassel.addEventListener('click', openNow);
   }
 
   /* ---------- 7. Effects: falling petals, confetti, fireworks ---------- */
