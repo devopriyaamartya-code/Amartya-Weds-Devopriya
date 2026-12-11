@@ -522,6 +522,10 @@
 
     shankha: () => svgWrap('0 0 200 120', shankhaInner(), 'shankha'),
 
+    // Real conch photo for the home screen (the two tappable shankhas): shankha.webp next to index.html
+    shankhaReal: () => svgWrap('0 0 448 252',
+      '<image href="shankha.webp" width="448" height="252"/>', 'shankha shankha--real'),
+
     shankhaPair: () => svgWrap('0 0 300 100',
       `<g transform="translate(0 6) scale(.62)">${shankhaInner()}</g>` +
       `<g transform="translate(300 6) scale(-.62 .62)">${shankhaInner()}</g>` +
