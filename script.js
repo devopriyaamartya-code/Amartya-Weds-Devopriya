@@ -48,7 +48,7 @@
       // When at least one is found, the gallery becomes "Our Moments" and shows only your photos.
       photos: {
         prefix: 'photo',
-        max: 30,
+        max: 4,   // only photo1 … photo4 are loaded; raise this to show more
         // Optional captions, by photo number. Leave empty for no caption.
         // Example:  3: { en: 'Our first trip to Darjeeling', bn: 'আমাদের প্রথম দার্জিলিং ভ্রমণ' },
         captions: {}
